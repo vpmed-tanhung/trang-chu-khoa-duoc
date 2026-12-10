@@ -5,20 +5,14 @@
   "description": "Tra cứu thuốc, tính liều, kiểm tra tương tác và hỗ trợ an toàn điều trị của Khoa Dược, Bệnh viện VPMED Tân Hưng.",
   "lang": "vi",
   "dir": "ltr",
-  "start_url": "./index.html?vpmed_app=installed#clinical-home",
+  "start_url": "./index.html?vpmed_app=installed#home",
   "scope": "./",
   "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui"
-  ],
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#f6f8fb",
   "theme_color": "#075f9f",
-  "categories": [
-    "medical",
-    "productivity"
-  ],
+  "categories": ["medical", "productivity"],
   "icons": [
     {
       "src": "assets/icon-192.png",

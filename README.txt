@@ -1,8 +1,40 @@
-VPMED — GHI CHÚ CẬP NHẬT HỆ THỐNG (cập nhật gần nhất: 23/08/2026, bản 5.5.0)
+VPMED — GHI CHÚ CẬP NHẬT HỆ THỐNG (cập nhật gần nhất: 18/11/2026, bản 5.8.12)
 
 Tài liệu này tóm tắt các thay đổi đang có hiệu lực trên website, viết theo đúng
 những gì mã nguồn hiện triển khai. Xem chi tiết kỹ thuật/lịch sử đầy đủ trong
 thư mục docs/changelog/.
+
+ĐIỂM MỚI TRONG BẢN 5.8.12
+- Công cụ Tính liều kháng sinh Nhi hiện tổng liều 24 giờ với lịch chia đều
+  trong ngày. Đã đối chiếu nhánh uống amoxicillin/clavulanate và điều kiện
+  PMA của vancomycin, gentamicin.
+- Phần MIC tùy chọn tính chỉ số PK/PD từ kết quả kháng sinh đồ và dữ liệu
+  phơi nhiễm. Ước tính liều theo AUC chỉ áp dụng trong phạm vi vancomycin đã
+  định rõ trên công cụ. MIC được nhập cùng đơn vị và dấu trên phiếu.
+
+ĐIỂM MỚI TRONG BẢN 5.8.10
+- Trình duyệt kiểm tra bản web mới khi mở trang có mạng và dùng bản đã lưu khi
+  ngoại tuyến. Tab đang mở tiếp tục hoạt động tới lần điều hướng tiếp theo.
+- Chuyên mục Tương tác thuốc trong Bản tin Dược hiển thị 37 cặp từ bảng Excel
+  đã nhập và ghi số lượng ngay bên cạnh tên chuyên mục.
+
+ĐIỂM MỚI TRONG BẢN 5.8.5
+- Cảnh giác dược tự lấy dữ liệu mới khi mở công cụ. Lượt cập nhật dữ liệu
+  định kỳ không hiển thị lời nhắc cập nhật ứng dụng hay tải lại trang.
+- Lời nhắc chỉ hiện cho bản phát hành lớn được đánh dấu bằng tùy chọn
+  --manual-activation trong scripts/bump_app_version.py.
+
+ĐIỂM MỚI TRONG BẢN 5.8.2
+- Trang chủ Khoa Dược có các mục Thông tin thuốc, Hướng dẫn sử dụng và
+  Bản tin Dược. Các bản tin đã chuyển từ kho cũ được đưa vào mục Bản tin Dược.
+- Nút Xem PDF mở tài liệu trong tab mới của trình duyệt. Màn hình loading
+  toàn trang đã được bỏ.
+- Tài khoản quản trị và email Khoa Dược được đăng, chỉnh sửa nội dung trang
+  chủ, tài liệu và bản tin. Tài khoản các khoa/phòng khác đã được duyệt có
+  quyền xem nội dung và sử dụng các công cụ được cấp quyền.
+- GitHub Actions cập nhật dữ liệu Cảnh giác dược hằng ngày. Lịch đặt lúc
+  06:07, 06:37 và 07:17 theo giờ Việt Nam. Các lượt sau bỏ qua bước lấy dữ
+  liệu nếu dữ liệu trong ngày đã được cập nhật thành công.
 
 
 1. HỆ THỐNG TÀI KHOẢN KHOA/PHÒNG

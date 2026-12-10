@@ -1,12 +1,42 @@
-(function () {
-  'use strict';
+function fmt(x,d=2){return isFinite(x)?Number(x).toLocaleString('vi-VN',{maximumFractionDigits:d,minimumFractionDigits:d}):'--';}
+function setText(id,t){document.getElementById(id).innerHTML=t;}
+function alertBox(type,text){return `<div class="${type}">${text}</div>`;}
 
-  const root = document.getElementById('view-petct-dose');
-  if (!root) return;
+function buildQuickTable(){
+  const weights=[40,45,50,55,60,65,70,75,80,85,90];
 
-  function fmt(x,d=2){return isFinite(x)?Number(x).toLocaleString('vi-VN',{maximumFractionDigits:d,minimumFractionDigits:d}):'--';}
-  function setText(id,t){const el=document.getElementById(id); if(el) el.innerHTML=t;}
-  function alertBox(type,text){return `<div class="${type}">${text}</div>`;}
+  const rowsMBq=weights.map(w=>{
+    const doseMBq=w*4.0;
+    const doseMci=doseMBq/37;
+    const volume=doseMBq/200;
+    return `<tr>
+      <td><b>${w} kg</b></td>
+      <td>${Math.round(doseMBq)} MBq</td>
+      <td>${doseMci.toFixed(1)} mCi</td>
+      <td>${volume.toFixed(2)} mL</td>
+    </tr>`;
+  }).join('');
+  const tbMBq=document.getElementById('quickTableMBq');
+  if(tbMBq) tbMBq.innerHTML=rowsMBq;
+
+  const rowsMci=weights.map(w=>{
+    const d010=w*0.10;
+    const d012=w*0.12;
+    const d014=w*0.14;
+    const d015=w*0.15;
+    const mbq015=d015*37;
+    return `<tr>
+      <td><b>${w} kg</b></td>
+      <td>${d010.toFixed(1)} mCi</td>
+      <td>${d012.toFixed(1)} mCi</td>
+      <td>${d014.toFixed(1)} mCi</td>
+      <td>${d015.toFixed(1)} mCi</td>
+      <td>${Math.round(mbq015)} MBq</td>
+    </tr>`;
+  }).join('');
+  const tbMci=document.getElementById('quickTableMci');
+  if(tbMci) tbMci.innerHTML=rowsMci;
+}
 
 function addBatchRows(n=5){
   const body=document.getElementById('batchTableBody'); if(!body) return;
@@ -223,17 +253,14 @@ function calcBatchDose(){
   setText('batchAlerts',alerts.join(''));
 }
 
-  window.addBatchRows=addBatchRows;
-  window.removeBatchRow=removeBatchRow;
-  window.clearBatchRows=clearBatchRows;
-  window.calcBatchDose=calcBatchDose;
+buildQuickTable();
+['batchOrderedActivity','batchHospitalReceive','batchFactor','batchUnit','batchUptake','batchHalf'].forEach(id=>{
+  document.getElementById(id)?.addEventListener('input',calcBatchDose);
+});
 
-  ['batchOrderedActivity','batchHospitalReceive','batchFactor','batchUnit','batchUptake','batchHalf'].forEach(id=>{
-    const el=document.getElementById(id);
-    if(el) el.addEventListener('input',calcBatchDose);
-  });
-  const receiveTime=document.getElementById('batchHospitalReceive');
-  if(receiveTime) receiveTime.addEventListener('blur',()=>{normalizePetctTimeInput(receiveTime);calcBatchDose();});
-
+document.getElementById('batchHospitalReceive')?.addEventListener('blur',event=>{
+  normalizePetctTimeInput(event.currentTarget);
   calcBatchDose();
-})();
+});
+
+calcBatchDose();

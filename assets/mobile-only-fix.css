@@ -9,107 +9,44 @@
   body {
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
-    overflow-x: clip;
-  }
-
-  body {
-    padding-left: env(safe-area-inset-left);
-    padding-right: env(safe-area-inset-right);
-  }
-
-  .site-header > .container {
-    width: calc(100% - 20px) !important;
-    min-height: 64px;
-    gap: 8px !important;
-    flex-wrap: nowrap !important;
-  }
-
-  .site-header .brand {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    max-width: none;
-    gap: 8px;
-    overflow: hidden;
-  }
-
-  .site-header .brand-logo {
-    width: 76px !important;
-    flex: 0 0 76px !important;
-  }
-
-  .site-header .brand-text {
-    min-width: 0 !important;
-    overflow: hidden;
-  }
-
-  .site-header .brand-text .dept {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .site-header .global-auth-slot {
-    flex: 0 0 auto;
-    margin-left: auto;
-  }
-
-  .site-header .nav-toggle {
-    flex: 0 0 44px;
-    width: 44px;
-    min-height: 44px;
-  }
-
-  .site-header .main-nav {
-    width: 100% !important;
-  }
-
-  .clinical-tools-section {
-    overflow-x: clip;
-  }
-
-  #clinical-workspace,
-  #clinical-workspace {
-    width: 100%;
-    max-width: 100%;
     min-width: 0;
     overflow-x: hidden;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
 
-  #clinical-workspace *,
-  #clinical-workspace *::before,
-  #clinical-workspace *::after {
+  *,
+  *::before,
+  *::after {
     min-width: 0;
   }
 
-  #clinical-workspace img,
-  #clinical-workspace svg,
-  #clinical-workspace video,
-  #clinical-workspace canvas,
-  #clinical-workspace iframe {
+  img,
+  svg,
+  video,
+  canvas,
+  iframe {
     max-width: 100%;
     height: auto;
   }
 
-  #clinical-workspace .topbar,
-  #clinical-workspace .topbar-inner,
-  #clinical-workspace .app-shell,
-  #clinical-workspace .view,
-  #clinical-workspace .view.active,
-  #clinical-workspace .view.active > * {
+  .topbar,
+  .topbar-inner,
+  .app-shell,
+  .view,
+  .view.active,
+  .view.active > * {
     width: 100%;
     max-width: 100%;
   }
 
-  #clinical-workspace .topbar-inner {
+  .topbar-inner {
     min-height: 64px;
     padding: 0 10px;
     gap: 8px;
   }
 
-  #clinical-workspace .brand {
+  .brand {
     flex: 1 1 auto;
     min-width: 0;
     max-width: calc(100% - 52px);
@@ -117,33 +54,33 @@
     overflow: hidden;
   }
 
-  #clinical-workspace .brand-logo {
+  .brand-logo {
     width: 54px;
     height: 36px;
     flex: 0 0 auto;
   }
 
-  #clinical-workspace .brand > div {
+  .brand > div {
     min-width: 0;
     overflow: hidden;
   }
 
-  #clinical-workspace .brand strong,
-  #clinical-workspace .brand span {
+  .brand strong,
+  .brand span {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  #clinical-workspace .brand strong {
+  .brand strong {
     font-size: 12.5px;
   }
 
-  #clinical-workspace .brand span {
+  .brand span {
     font-size: 10.5px;
   }
 
-  #clinical-workspace .menu-btn {
+  .menu-btn {
     display: block;
     flex: 0 0 44px;
     width: 44px;
@@ -151,7 +88,7 @@
     padding: 8px;
   }
 
-  #clinical-workspace .main-nav {
+  .main-nav {
     position: absolute;
     top: 64px;
     left: 9px;
@@ -163,363 +100,193 @@
     border-radius: 14px;
   }
 
-  #clinical-workspace .main-nav button,
-  #clinical-workspace .main-nav a,
-  #clinical-workspace .main-nav .nav-evaluation,
-  #clinical-workspace .main-nav .facebook-text-link {
+  .main-nav button,
+  .main-nav a,
+  .main-nav .nav-evaluation,
+  .main-nav .facebook-text-link {
     width: 100%;
     min-height: 44px;
     justify-content: flex-start;
     white-space: normal;
   }
 
-  #clinical-workspace .app-shell {
+  .app-shell {
     margin: 0;
     padding: 12px 9px 30px;
   }
 
-  #clinical-workspace .view.active {
+  .view.active {
     display: block;
     min-width: 0;
   }
 
-  #clinical-workspace .view.active > *,
-  #clinical-workspace .section-card,
-  #clinical-workspace .section-card.compact,
-  #clinical-workspace .form-card,
-  #clinical-workspace .result-card,
-  #clinical-workspace .profile,
-  #clinical-workspace .disease-profile,
-  #clinical-workspace .icd-profile,
-  #clinical-workspace .petct-inline,
-  #clinical-workspace .petct-inline > main.wrap {
+  .view.active > *,
+  .section-card,
+  .section-card.compact,
+  .form-card,
+  .result-card,
+  .profile,
+  .disease-profile,
+  .icd-profile,
+  .petct-inline,
+  .petct-inline > main.wrap {
     width: 100%;
     max-width: 100%;
     min-width: 0;
     box-sizing: border-box;
   }
 
-  /* Các module nạp CSS sau khi người dùng mở công cụ. Dùng selector đầy đủ
-     và !important để bố cục điện thoại luôn thắng phần lưới máy tính. */
-  #clinical-workspace .rx-workspace,
-  #clinical-workspace #view-prescription-check .rx-workspace,
-  #clinical-workspace #view-inpatient-order .rx-workspace,
-  #clinical-workspace .dose-layout,
-  #clinical-workspace .stock-pediatric-layout,
-  #clinical-workspace .pediatric-pkpd-grid {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    gap: 14px !important;
-  }
-
-  #clinical-workspace .rx-main-column,
-  #clinical-workspace .rx-result-column,
-  #clinical-workspace .dose-main,
-  #clinical-workspace .stock-pediatric-form,
-  #clinical-workspace .stock-pediatric-result,
-  #clinical-workspace .pediatric-pkpd-form,
-  #clinical-workspace .pediatric-pkpd-result {
-    position: static !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    height: auto !important;
-  }
-
-  #clinical-workspace .rx-encounter-grid,
-  #clinical-workspace .rx-import-grid,
-  #clinical-workspace .rx-diagnosis-auto-grid,
-  #clinical-workspace .io-renal-grid,
-  #clinical-workspace .io-renal-metrics,
-  #clinical-workspace .stock-field-grid,
-  #clinical-workspace .stock-ped-grid,
-  #clinical-workspace .stock-ped-patient-row,
-  #clinical-workspace .stock-detail-grid,
-  #clinical-workspace .pediatric-field-grid {
+  .hero-grid,
+  .hero-grid-single,
+  .feature-grid,
+  .source-grid,
+  .dose-layout,
+  .form-row,
+  .result-grid,
+  .profile-grid,
+  .filter-grid,
+  .directory,
+  .disease-filters,
+  .disease-layout,
+  .disease-grid,
+  .pair,
+  .int-list,
+  .liver-summary,
+  .liver-filters,
+  .liver-detail,
+  .pl-summary,
+  .pl-filters,
+  .pl-source-grid,
+  .icd-filter-grid,
+  .icd-layout,
+  .icd-clinical-grid,
+  .icd-code-grid,
+  .infusion-readable,
+  #view-petct-dose .petct-inline .grid,
+  #view-petct-dose .petct-inline .grid2,
+  #view-petct-dose .petct-inline .grid3,
+  #view-petct-dose .petct-inline .resultBox,
+  #view-petct-dose .petct-condition-grid,
+  .petct-workspace,
+  .petct-refs-bottom-body {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 
-  #clinical-workspace .rx-diagnosis-field,
-  #clinical-workspace .pediatric-wide {
-    grid-column: auto !important;
-  }
-
-  #clinical-workspace .rx-card,
-  #clinical-workspace .rx-result-card,
-  #clinical-workspace .stock-tool-card,
-  #clinical-workspace .pediatric-pkpd-form {
-    overflow: hidden;
-  }
-
-  #clinical-workspace .rx-result-body,
-  #clinical-workspace #view-inpatient-order .rx-result-body {
-    min-height: 220px !important;
-    max-height: none !important;
-    overflow: visible !important;
-  }
-
-  #clinical-workspace .rx-import-grid,
-  #clinical-workspace .rx-encounter-grid {
-    padding: 13px !important;
-  }
-
-  #clinical-workspace .rx-or {
-    min-height: 28px;
-  }
-
-  #clinical-workspace .rx-or::before {
-    top: 50% !important;
-    right: 12px !important;
-    bottom: auto !important;
-    left: 12px !important;
-    width: auto !important;
-    height: 1px !important;
-  }
-
-  #clinical-workspace .rx-heading {
-    align-items: flex-start;
-    gap: 9px;
-    padding: 13px !important;
-  }
-
-  #clinical-workspace .rx-heading > div {
-    min-width: 0;
-  }
-
-  #clinical-workspace .rx-heading > button {
-    flex: 0 0 auto;
-  }
-
-  #clinical-workspace .rx-file-item {
-    grid-template-columns: 34px minmax(0, 1fr) 32px !important;
-  }
-
-  #clinical-workspace .rx-file-item select {
-    grid-row: 2;
-    grid-column: 2 / 3;
-  }
-
-  #clinical-workspace .rx-file-remove {
-    grid-row: 1 / 3;
-    grid-column: 3;
-  }
-
-  #clinical-workspace .rx-drug-table-wrap,
-  #clinical-workspace .io-table-wrap,
-  #clinical-workspace .stock-pediatric-history .table-wrap {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  #clinical-workspace .rx-drug-table,
-  #clinical-workspace .io-review-table {
-    min-width: 680px;
-  }
-
-  #clinical-workspace .rx-prescription-actions,
-  #clinical-workspace .rx-new-prescription-action {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    width: 100% !important;
-    gap: 8px !important;
-  }
-
-  #clinical-workspace .rx-prescription-actions > *,
-  #clinical-workspace .rx-new-prescription-action > * {
-    width: 100% !important;
-    min-width: 0 !important;
-  }
-
-  #clinical-workspace .rx-rule-version {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-
-  #clinical-workspace .rx-rule-item,
-  #clinical-workspace .rx-rule-item.rx-rule-wide {
-    grid-column: auto !important;
-    grid-template-columns: minmax(48px, auto) minmax(0, 1fr) !important;
-  }
-
-  #clinical-workspace .rx-result-actions {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  #clinical-workspace .rx-result-actions button {
-    width: 100%;
-  }
-
-  #clinical-workspace .io-scr-input-group,
-  #clinical-workspace .pediatric-age-input,
-  #clinical-workspace .stock-age-control {
-    grid-template-columns: minmax(0, 1fr) minmax(88px, 104px) !important;
-  }
-
-  #clinical-workspace .io-renal-heading,
-  #clinical-workspace .pediatric-status,
-  #clinical-workspace .stock-result-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  #clinical-workspace .rx-scope-note {
-    font-size: 12px;
-    line-height: 1.6;
-  }
-
-  #clinical-workspace .hero-grid,
-  #clinical-workspace .hero-grid-single,
-  #clinical-workspace .feature-grid,
-  #clinical-workspace .source-grid,
-  #clinical-workspace .dose-layout,
-  #clinical-workspace .form-row,
-  #clinical-workspace .result-grid,
-  #clinical-workspace .profile-grid,
-  #clinical-workspace .filter-grid,
-  #clinical-workspace .directory,
-  #clinical-workspace .disease-filters,
-  #clinical-workspace .disease-layout,
-  #clinical-workspace .disease-grid,
-  #clinical-workspace .pair,
-  #clinical-workspace .int-list,
-  #clinical-workspace .liver-summary,
-  #clinical-workspace .liver-filters,
-  #clinical-workspace .liver-detail,
-  #clinical-workspace .pl-summary,
-  #clinical-workspace .pl-filters,
-  #clinical-workspace .pl-source-grid,
-  #clinical-workspace .icd-filter-grid,
-  #clinical-workspace .icd-layout,
-  #clinical-workspace .icd-clinical-grid,
-  #clinical-workspace .icd-code-grid,
-  #clinical-workspace .infusion-readable,
-  #clinical-workspace #view-petct-dose .petct-inline .grid,
-  #clinical-workspace #view-petct-dose .petct-inline .grid2,
-  #clinical-workspace #view-petct-dose .petct-inline .grid3,
-  #clinical-workspace #view-petct-dose .petct-qc-method-grid,
-  #clinical-workspace #view-petct-dose .petct-qc-result-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-
-  #clinical-workspace #view-home,
-  #clinical-workspace #view-home > .hero-grid,
-  #clinical-workspace #view-home > .section-card,
-  #clinical-workspace #view-home .feature-grid,
-  #clinical-workspace #view-home .feature-card {
+  #view-home,
+  #view-home > .hero-grid,
+  #view-home > .section-card,
+  #view-home .feature-grid,
+  #view-home .feature-card {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
   }
 
-  #clinical-workspace #view-home .feature-grid {
+  #view-home .feature-grid {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 10px;
   }
 
-  #clinical-workspace #view-home .feature-card {
+  #view-home .feature-card {
     min-height: 0;
     padding: 14px;
   }
 
-  #clinical-workspace #view-home .feature-card:hover {
+  #view-home .feature-card:hover {
     transform: none;
   }
 
-  #clinical-workspace .hero-panel {
+  .hero-panel {
     padding: 20px 16px;
     border-radius: 16px;
   }
 
-  #clinical-workspace .hero-panel h1 {
+  .hero-panel h1 {
     margin: 9px 0 12px;
     font-size: clamp(27px, 8vw, 32px);
     line-height: 1.12;
   }
 
-  #clinical-workspace .hero-panel p,
-  #clinical-workspace #heroFeatureList li {
+  .hero-panel p,
+  #heroFeatureList li {
     font-size: 14px;
     line-height: 1.55;
   }
 
-  #clinical-workspace #heroFeatureList {
+  #heroFeatureList {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 7px;
     padding-left: 18px;
   }
 
-  #clinical-workspace .section-card,
-  #clinical-workspace .section-card.compact {
+  .section-card,
+  .section-card.compact {
     margin-top: 14px;
     padding: 14px;
-    border-radius: 16px;
+    border-radius: 15px;
   }
 
-  #clinical-workspace .page-title,
-  #clinical-workspace .section-heading,
-  #clinical-workspace .stats-title,
-  #clinical-workspace .main-head,
-  #clinical-workspace .icd-suggest-head,
-  #clinical-workspace .icd-suggest-title {
+  .page-title,
+  .section-heading,
+  .stats-title,
+  .main-head,
+  .icd-suggest-head,
+  .icd-suggest-title {
     display: block;
   }
 
-  #clinical-workspace .page-title h1 {
+  .page-title h1 {
     font-size: 24px;
     line-height: 1.2;
   }
 
-  #clinical-workspace .section-heading h2 {
+  .section-heading h2 {
     font-size: 21px;
     line-height: 1.25;
   }
 
-  #clinical-workspace .page-title p,
-  #clinical-workspace .view.active p,
-  #clinical-workspace .view.active li,
-  #clinical-workspace .view.active label,
-  #clinical-workspace .view.active small,
-  #clinical-workspace .view.active b,
-  #clinical-workspace .view.active strong,
-  #clinical-workspace .view.active a,
-  #clinical-workspace .view.active td,
-  #clinical-workspace .view.active th {
+  .page-title p,
+  .view.active p,
+  .view.active li,
+  .view.active label,
+  .view.active small,
+  .view.active b,
+  .view.active strong,
+  .view.active a,
+  .view.active td,
+  .view.active th {
     overflow-wrap: anywhere;
   }
 
-  #clinical-workspace input,
-  #clinical-workspace select,
-  #clinical-workspace textarea,
-  #clinical-workspace button {
+  input,
+  select,
+  textarea,
+  button {
     max-width: 100%;
   }
 
-  #clinical-workspace input,
-  #clinical-workspace select,
-  #clinical-workspace textarea {
+  input,
+  select,
+  textarea {
     min-height: 44px;
     font-size: 16px;
   }
 
-  #clinical-workspace .btn,
-  #clinical-workspace .back-home-btn {
+  .btn,
+  .back-home-btn {
     min-height: 44px;
   }
 
-  #clinical-workspace .back-home-btn {
+  .back-home-btn {
     width: 100%;
     justify-content: center;
   }
 
-  #clinical-workspace .form-card,
-  #clinical-workspace .icd-med-column,
-  #clinical-workspace .icd-clinical-warning-sidebar {
+  .form-card,
+  .petct-side-refs,
+  .icd-med-column,
+  .icd-clinical-warning-sidebar {
     position: static !important;
     top: auto !important;
     bottom: auto !important;
@@ -527,23 +294,23 @@
     max-height: none !important;
   }
 
-  #clinical-workspace .form-card,
-  #clinical-workspace .result-card,
-  #clinical-workspace .profile,
-  #clinical-workspace .disease-profile,
-  #clinical-workspace .icd-profile {
+  .form-card,
+  .result-card,
+  .profile,
+  .disease-profile,
+  .icd-profile {
     padding: 14px;
     border-radius: 14px;
   }
 
-  #clinical-workspace .empty-state {
+  .empty-state {
     min-height: 230px;
     padding: 18px;
   }
 
-  #clinical-workspace .heading-actions,
-  #clinical-workspace .hero-actions,
-  #clinical-workspace #view-petct-dose .actions {
+  .heading-actions,
+  .hero-actions,
+  #view-petct-dose .actions {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
@@ -551,19 +318,19 @@
     margin-top: 10px;
   }
 
-  #clinical-workspace .heading-actions .btn,
-  #clinical-workspace .hero-actions .btn,
-  #clinical-workspace #view-petct-dose .actions button,
-  #clinical-workspace .pair > button,
-  #clinical-workspace .pair > .btn {
+  .heading-actions .btn,
+  .hero-actions .btn,
+  #view-petct-dose .actions button,
+  .pair > button,
+  .pair > .btn {
     width: 100%;
   }
 
-  #clinical-workspace .pair .swap {
+  .pair .swap {
     display: none;
   }
 
-  #clinical-workspace .mini-stats {
+  .mini-stats {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
@@ -571,13 +338,13 @@
     margin-top: 10px;
   }
 
-  #clinical-workspace .mini-stats article {
+  .mini-stats article {
     min-width: 0;
   }
 
-  #clinical-workspace .drug-list,
-  #clinical-workspace .disease-list,
-  #clinical-workspace .icd-med-list {
+  .drug-list,
+  .disease-list,
+  .icd-med-list {
     width: 100%;
     max-width: 100%;
     height: min(300px, 40vh);
@@ -585,36 +352,36 @@
     overflow: auto;
   }
 
-  #clinical-workspace .profile,
-  #clinical-workspace .disease-profile,
-  #clinical-workspace .icd-profile {
+  .profile,
+  .disease-profile,
+  .icd-profile {
     min-height: 0;
     overflow: hidden;
   }
 
-  #clinical-workspace .profile h2,
-  #clinical-workspace .disease-profile h2,
-  #clinical-workspace .icd-profile h2,
-  #clinical-workspace .icd-profile-head h2 {
+  .profile h2,
+  .disease-profile h2,
+  .icd-profile h2,
+  .icd-profile-head h2 {
     font-size: 23px;
     line-height: 1.2;
   }
 
-  #clinical-workspace .meta,
-  #clinical-workspace .icd-meta {
+  .meta,
+  .icd-meta {
     display: flex;
     flex-wrap: wrap;
     gap: 7px;
   }
 
-  #clinical-workspace .pill,
-  #clinical-workspace .icd-meta span {
+  .pill,
+  .icd-meta span {
     max-width: 100%;
     white-space: normal;
   }
 
-  #clinical-workspace .tabs,
-  #clinical-workspace .side .category-list {
+  .tabs,
+  .side .category-list {
     display: flex;
     flex-wrap: nowrap !important;
     max-width: 100%;
@@ -624,33 +391,33 @@
     overscroll-behavior-x: contain;
   }
 
-  #clinical-workspace .tab,
-  #clinical-workspace .side .category-list button {
+  .tab,
+  .side .category-list button {
     flex: 0 0 auto;
     white-space: nowrap;
   }
 
-  #clinical-workspace .liver-toolbar {
+  .liver-toolbar {
     align-items: flex-start;
     flex-direction: column;
   }
 
-  #clinical-workspace .liver-toolbar .btn {
+  .liver-toolbar .btn {
     width: 100%;
   }
 
-  #clinical-workspace .liver-item summary {
+  .liver-item summary {
     align-items: flex-start;
     flex-wrap: wrap;
   }
 
-  #clinical-workspace .liver-badge {
+  .liver-badge {
     margin-left: 0;
   }
 
-  #clinical-workspace .pl-table-wrap,
-  #clinical-workspace .table-wrap,
-  #clinical-workspace #view-petct-dose .table-wrap {
+  .pl-table-wrap,
+  .table-wrap,
+  #view-petct-dose .table-wrap {
     width: 100%;
     max-width: 100%;
     overflow-x: auto !important;
@@ -659,17 +426,17 @@
     overscroll-behavior-x: contain;
   }
 
-  #clinical-workspace .pl-table {
+  .pl-table {
     min-width: 1050px;
   }
 
-  #clinical-workspace .table-wrap table {
+  .table-wrap table {
     min-width: 700px;
   }
 
-  #clinical-workspace #view-petct-dose .petct-inline,
-  #clinical-workspace #view-petct-dose .petct-inline > main.wrap,
-  #clinical-workspace #view-petct-dose main.wrap {
+  #view-petct-dose .petct-inline,
+  #view-petct-dose .petct-inline > main.wrap,
+  #view-petct-dose main.wrap {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
@@ -677,261 +444,56 @@
     padding-right: 0;
   }
 
-  #clinical-workspace #view-petct-dose .petct-inline .card {
+  #view-petct-dose .petct-inline .card {
     width: 100%;
     max-width: 100%;
     padding: 14px;
     border-radius: 14px;
   }
 
-  #clinical-workspace .icd-code-card > div {
+  #view-petct-dose .resultBox {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #view-petct-dose .petct-refs-bottom > summary,
+  #view-petct-dose .petct-single-details > summary {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .icd-code-card > div {
     flex-wrap: wrap;
   }
 
-  #clinical-workspace .icd-compact-row {
+  .icd-compact-row {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  #clinical-workspace .icd-compact-row small {
+  .icd-compact-row small {
     grid-column: auto;
   }
 
-  #clinical-workspace .icd-term-code {
+  .icd-term-code {
     width: 100%;
     justify-content: space-between;
   }
 
-  #clinical-workspace .source-card,
-  #clinical-workspace .pl-source-card {
+  .source-card,
+  .pl-source-card {
     min-height: 0;
   }
 
-  #clinical-workspace footer {
+  footer {
     padding: 18px 10px;
   }
 }
 
 @media screen and (max-width: 390px) {
-  #clinical-workspace .brand span {
+  .brand span {
     display: none;
   }
 
-  #clinical-workspace .brand-logo {
+  .brand-logo {
     width: 50px;
-  }
-}
-
-/* Bản v4: thao tác thực tế trên điện thoại cho ba mô-đun có lưu dữ liệu. */
-@media screen and (max-width: 767px) {
-  .site-header > .container {
-    width: 100% !important;
-    padding-right: max(10px, env(safe-area-inset-right));
-    padding-left: max(10px, env(safe-area-inset-left));
-  }
-
-  .site-header .brand-logo {
-    width: 58px !important;
-    flex-basis: 58px !important;
-  }
-
-  .site-header .brand-text .hospital,
-  .site-header .auth-user,
-  .site-header .auth-guest {
-    display: none !important;
-  }
-
-  .site-header .brand-text .dept {
-    font-size: .9rem;
-  }
-
-  .site-header .main-nav {
-    top: 100%;
-    right: 8px;
-    left: 8px;
-    width: auto !important;
-    max-height: calc(100dvh - 72px);
-    border: 1px solid #d5e3ed;
-    border-radius: 0 0 14px 14px !important;
-    box-shadow: 0 16px 34px rgba(20, 55, 82, .16);
-  }
-
-  .site-header .main-nav > ul {
-    width: 100%;
-    padding: 8px 12px 14px;
-  }
-
-  .clinical-tools-section {
-    padding-block: 20px !important;
-  }
-
-  #clinical-workspace .app-shell {
-    padding: 10px 9px 26px !important;
-  }
-
-  #clinical-workspace .page-title h1 {
-    font-size: clamp(22px, 7vw, 27px);
-  }
-
-  #clinical-workspace .form-card,
-  #clinical-workspace .result-card,
-  #clinical-workspace .section-card,
-  #clinical-workspace #view-petct-dose .petct-inline .card {
-    padding: 13px !important;
-  }
-
-  #clinical-workspace fieldset {
-    min-width: 0;
-  }
-
-  #clinical-workspace .form-card .btn,
-  #clinical-workspace .stock-pediatric-form .btn,
-  #clinical-workspace #view-petct-dose .petct-qc-actions button,
-  #clinical-workspace #view-petct-dose .petct-qc-sync-controls button {
-    width: 100% !important;
-    min-height: 46px;
-  }
-
-  #clinical-workspace #view-petct-dose .petct-qc-sync-controls {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    width: 100%;
-  }
-
-  #clinical-workspace #view-petct-dose #qcSavedCount {
-    justify-self: start;
-  }
-
-  /* Lịch sử được chuyển thành từng thẻ; người dùng không còn phải kéo ngang
-     một bảng 7–18 cột để xem hoặc xóa bản ghi. */
-  #clinical-workspace #view-dose .history-card .table-wrap,
-  #clinical-workspace .stock-pediatric-history .table-wrap,
-  #clinical-workspace #view-petct-dose .petct-qc-table-wrap {
-    overflow: visible !important;
-    border: 0;
-  }
-
-  #clinical-workspace #view-dose .history-card table,
-  #clinical-workspace .stock-pediatric-history table,
-  #clinical-workspace #view-petct-dose .petct-qc-table {
-    display: block;
-    width: 100%;
-    min-width: 0 !important;
-  }
-
-  #clinical-workspace #view-dose .history-card thead,
-  #clinical-workspace .stock-pediatric-history thead,
-  #clinical-workspace #view-petct-dose .petct-qc-table thead {
-    display: none;
-  }
-
-  #clinical-workspace #view-dose .history-card tbody,
-  #clinical-workspace .stock-pediatric-history tbody,
-  #clinical-workspace #view-petct-dose .petct-qc-table tbody {
-    display: grid;
-    gap: 12px;
-  }
-
-  #clinical-workspace #view-dose .history-card tbody tr,
-  #clinical-workspace .stock-pediatric-history tbody tr,
-  #clinical-workspace #view-petct-dose .petct-qc-table tbody tr {
-    display: block;
-    overflow: hidden;
-    border: 1px solid #d5e3ed;
-    border-radius: 13px;
-    background: #fff;
-    box-shadow: 0 5px 14px rgba(31, 74, 108, .07);
-  }
-
-  #clinical-workspace #view-dose .history-card tbody td,
-  #clinical-workspace .stock-pediatric-history tbody td,
-  #clinical-workspace #view-petct-dose .petct-qc-table tbody td {
-    display: grid;
-    grid-template-columns: minmax(108px, 38%) minmax(0, 1fr);
-    gap: 10px;
-    width: 100% !important;
-    min-width: 0 !important;
-    padding: 9px 10px;
-    border-right: 0;
-    border-bottom: 1px solid #e5edf3;
-    white-space: normal;
-    text-align: left;
-    overflow-wrap: anywhere;
-  }
-
-  #clinical-workspace #view-dose .history-card tbody td:last-child,
-  #clinical-workspace .stock-pediatric-history tbody td:last-child,
-  #clinical-workspace #view-petct-dose .petct-qc-table tbody td:last-child {
-    border-bottom: 0;
-  }
-
-  #clinical-workspace #view-dose .history-card tbody td::before,
-  #clinical-workspace .stock-pediatric-history tbody td::before,
-  #clinical-workspace #view-petct-dose .petct-qc-table tbody td::before {
-    color: #526b7b;
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: .02em;
-    text-transform: uppercase;
-    content: attr(data-label);
-  }
-
-  #clinical-workspace #view-dose .history-card tbody td[colspan],
-  #clinical-workspace .stock-pediatric-history tbody td[colspan],
-  #clinical-workspace #view-petct-dose .petct-qc-table tbody td[colspan] {
-    display: block;
-    padding: 18px 12px;
-    text-align: center !important;
-  }
-
-  #clinical-workspace #view-dose .history-card tbody td[colspan]::before,
-  #clinical-workspace .stock-pediatric-history tbody td[colspan]::before,
-  #clinical-workspace #view-petct-dose .petct-qc-table tbody td[colspan]::before {
-    display: none;
-  }
-
-  #clinical-workspace #view-petct-dose .petct-qc-storage-cell {
-    display: grid !important;
-    grid-template-columns: minmax(108px, 38%) minmax(0, 1fr) 44px !important;
-    align-items: center;
-  }
-
-  #clinical-workspace #view-petct-dose .petct-qc-delete,
-  #clinical-workspace .history-delete-row {
-    min-width: 44px;
-    min-height: 44px;
-  }
-
-  /* Bảng kế hoạch nhiều ca vẫn cần đủ cột; giữ cuộn ngang rõ ràng và cố định
-     cột nhận diện ca để không mất ngữ cảnh khi vuốt. */
-  #clinical-workspace #view-petct-dose .batch-table-wrap {
-    overflow-x: auto !important;
-    scrollbar-gutter: stable;
-    border: 1px solid #cfdee8;
-  }
-
-  #clinical-workspace #view-petct-dose .batch-table-wrap th:first-child,
-  #clinical-workspace #view-petct-dose .batch-table-wrap td:first-child {
-    position: sticky;
-    z-index: 2;
-    left: 0;
-    background: #f4f9fc;
-    box-shadow: 1px 0 0 #cfdee8;
-  }
-}
-
-@media screen and (max-width: 390px) {
-  .site-header .brand-logo {
-    width: 50px !important;
-    flex-basis: 50px !important;
-  }
-
-  .site-header .brand-text .dept {
-    max-width: 112px;
-    font-size: .82rem;
-  }
-
-  .site-header .auth-login,
-  .site-header .auth-logout {
-    padding-inline: 8px;
   }
 }

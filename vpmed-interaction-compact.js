@@ -19,7 +19,7 @@
   }
 
   function getInteractions() {
-    return window.VPMED_QD5948?.rules || window.VPMED_INTERACTIONS || [];
+    return window.VPMED_INTERACTIONS || window.INTERACTIONS || window.interactions || [];
   }
 
   function getDrugNamesFromText(text) {
@@ -52,12 +52,11 @@
   }
 
   function isPairMatch(item, a, b) {
-    if (window.VPMED_QD5948?.matchPair) return window.VPMED_QD5948.matchPair(a, b, item);
-    const d1 = norm(item.drug1);
-    const d2 = norm(item.drug2);
+    const t = norm(interactionText(item));
     const na = norm(a);
     const nb = norm(b);
-    return (na === d1 && nb === d2) || (na === d2 && nb === d1);
+    if (!na || !nb || !t) return false;
+    return t.includes(na) && t.includes(nb);
   }
 
   function resultHtml(matches, totalPairs) {
@@ -80,11 +79,9 @@
         <div class="vpmed-md-hit">
           <div class="vpmed-md-hit-title">#${idx + 1} ${escapeHtml(title)}</div>
           <div><b>Mức độ:</b> ${escapeHtml(level)}</div>
-          <div><b>Cặp hoạt chất:</b> ${escapeHtml(i.drug1 || m.a)} + ${escapeHtml(i.drug2 || m.b)}</div>
-          ${consequence ? `<div><b>Hậu quả tương tác:</b> ${escapeHtml(consequence)}</div>` : ''}
+          ${consequence ? `<div><b>Hậu quả:</b> ${escapeHtml(consequence)}</div>` : ''}
           ${mechanism ? `<div><b>Cơ chế:</b> ${escapeHtml(mechanism)}</div>` : ''}
-          ${management ? `<div><b>Khuyến cáo xử trí:</b> ${escapeHtml(management)}</div>` : ''}
-          <div><b>Nguồn:</b> Quyết định 5948/QĐ-BYT</div>
+          ${management ? `<div><b>Xử trí:</b> ${escapeHtml(management)}</div>` : ''}
         </div>`;
     }).join('');
 

@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "cap-nhat-canh-bao-duoc.yml"
 
 
-def test_pharmacovigilance_workflow_keeps_three_morning_schedules():
+def test_pharmacovigilance_workflow_keeps_morning_and_midday_schedules():
     source = WORKFLOW.read_text(encoding="utf-8")
 
     assert re.search(r"(?m)^\s{2}schedule:\s*$", source), (
@@ -17,8 +17,8 @@ def test_pharmacovigilance_workflow_keeps_three_morning_schedules():
     )
 
     cron_values = re.findall(r'(?m)^\s*-\s*cron:\s*["\']([^"\']+)["\']\s*$', source)
-    assert cron_values == ["7 23 * * *", "37 23 * * *", "17 0 * * *"], (
-        "Phải có các lượt tự động 06:07, 06:37 và 07:17 theo giờ Việt Nam."
+    assert cron_values == ["7 23 * * *", "37 23 * * *", "17 0 * * *", "43 5 * * *"], (
+        "Phải có các lượt tự động 06:07, 06:37, 07:17 và lượt dự phòng 12:43 theo giờ Việt Nam."
     )
 
     # Không đặt lịch ở phút 00: GitHub có thể trì hoãn lịch trong giờ cao điểm.

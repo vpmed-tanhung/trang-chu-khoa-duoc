@@ -50,9 +50,9 @@ vm.runInContext(source, sandbox);
 const result = sandbox.requestGemini('instructions', [{ text: 'input' }], 100);
 assert.strictEqual(result, '{"drugs":[]}');
 assert.deepStrictEqual(requestedModels, [
-  'gemini-3.8-flash',
   'gemini-3.6-flash',
-  'gemini-3.5-flash-lite'
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite'
 ]);
 assert.strictEqual(responses.length, 0, 'Mỗi model chỉ được gọi một lần; dừng ngay khi có kết quả');
 

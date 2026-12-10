@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const BUILD_VERSION = '2026.09.18.93';
+  const BUILD_VERSION = '2026.12.10.1';
   const IS_INSTALLED_APP = (() => {
     try {
       return new URL(location.href).searchParams.get('vpmed_app') === 'installed' ||
@@ -21,12 +21,11 @@
   });
 
   const CORE_CLINICAL = Object.freeze({
-    styles: ['assets/antibiotic-result-layout.css?v=20260822-renal-layout-v4-large-clean'],
+    styles: ['assets/antibiotic-result-layout.css?v=20261201-shared-header'],
     scripts: [
       'assets/data.js',
       'assets/rx-official-sources.js?v=20260819-rx-official-v1',
       'assets/interaction-regulatory-data.js?v=20260817-rx-regulatory-v2',
-      'assets/interaction-qd5948-only.js?v=20260910-qd5948-only-v1',
       'assets/contra_adr_hdsd_duocthu_20260717.js?v=20260717-final',
       'assets/clinical_updates.js',
       'assets/clinical_details.js',
@@ -37,14 +36,12 @@
       'assets/antibiotic_38_complete.js?v=20260716-38-drugs',
       'assets/renal_database_20260723.js?v=20260723-renal-only-v4',
       'assets/diseases.js',
-      'assets/unified.js?v=20260918-mobile-history-v2',
-      'assets/vpmed-renal-audit.js?v=20260918-auth-bridge-v2',
+      'assets/unified.js?v=20261118-hub-no-interactions',
+      'assets/vpmed-renal-audit.js?v=20260814-module-history-v5',
       'assets/antibiotic_consultation.js?v=20260814-short-module-copy-v1',
       'assets/dose_24h_summary.js?v=20260822-renal-layout-v4-large-clean',
       'assets/vancomycin_renal_v2.js?v=20260723-renal-only-v6',
-      'vpmed-interaction-compact.js',
       'vpmed-dose-reset.js',
-      'vpmed-remove-quick-two-drug.js',
       'assets/disease_updates_2026.js',
       'vpmed-approved-data-bridge.js'
     ]
@@ -53,29 +50,27 @@
   const DOSE_CLINICAL = Object.freeze({
     styles: [
       ...CORE_CLINICAL.styles,
-      'assets/renal-dose-presentation.css?v=20260822-renal-layout-v4-large-clean',
-      'assets/antibiotic-susceptibility.css?v=20260915-amr-v1'
+      'assets/renal-dose-presentation.css?v=20260822-renal-layout-v4-large-clean'
     ],
     scripts: [
       ...CORE_CLINICAL.scripts,
-      'assets/js/antibiotic-susceptibility-data.js?v=20260915-amr-v1',
-      'assets/js/antibiotic-susceptibility.js?v=20260915-amr-v1',
       'assets/renal-dose-presentation.js?v=20260822-renal-layout-v4-large-clean'
     ]
   });
 
+  const PHARMACY_LIBRARY = Object.freeze({
+    styles: ['assets/pharmacy-library.css?v=20261202-bulletin-sync','assets/pharmacy-home.css?v=20261201-shared-header'],
+    scripts: ['assets/pharmacy-library.js?v=20261210-mobile-pdf','assets/pharmacy-home.js?v=20261201-portal']
+  });
   const FEATURE_BUNDLES = Object.freeze({
-    home: {styles: [], scripts: []},
+    home: PHARMACY_LIBRARY,
     sources: {styles: [], scripts: []},
+    'thong-tin-thuoc': PHARMACY_LIBRARY,
+    'huong-dan-su-dung': PHARMACY_LIBRARY,
     'cap-cuu-phan-ve': {
       styles: [],
       scripts: [],
-      frame: 'cap-cuu-phan-ve.html?v=20260829-no-clip-v2'
-    },
-    'bhyt-nonpickup': {
-      styles: [],
-      scripts: [],
-      frame: 'bhyt-khong-lay-thuoc/index.html?v=20260911-bhyt-nonpickup-v1'
+      frame: 'cap-cuu-phan-ve.html?v=20261118-tool-access'
     },
     dose: DOSE_CLINICAL,
     'antibiotic-consultation': {
@@ -88,44 +83,39 @@
     },
     antibiotics: CORE_CLINICAL,
     diseases: CORE_CLINICAL,
-    interactions: CORE_CLINICAL,
     'prescription-check': {
       styles: ['assets/prescription-check.css?v=20260821-rx-actions-v9'],
       scripts: [
         'assets/data.js',
         'assets/rx-official-sources.js?v=20260819-rx-official-v1',
         'assets/interaction-regulatory-data.js?v=20260817-rx-regulatory-v2',
-        'assets/interaction-qd5948-only.js?v=20260910-qd5948-only-v1',
         'assets/contra_adr_hdsd_duocthu_20260717.js?v=20260717-final',
         'assets/icd-clinical-match.js?v=20260817-tt06-2026',
         'assets/prescription-diagnosis-ocr.js?v=20260817-exact-icd-v2',
         'assets/prescription-result-model.js?v=20260822-behavior-tests-v1',
-        'assets/prescription-check.js?v=20260910-unified-review-v1'
+        'assets/prescription-check.js?v=20261118-stock-ids'
       ]
     },
     'inpatient-order': {
       styles: [
         'assets/prescription-check.css?v=20260821-rx-actions-v9',
-        'assets/inpatient-order-review.css?v=20260910-unified-review-v1'
+        'assets/inpatient-order-review.css?v=20260829-ai-availability-v1'
       ],
       scripts: [
         'assets/data.js',
         'assets/rx-official-sources.js?v=20260819-rx-official-v1',
         'assets/interaction-regulatory-data.js?v=20260817-rx-regulatory-v2',
         'assets/renal_database_20260723.js?v=20260723-renal-only-v4',
-        'assets/inpatient_medicines_20260707.js?v=20260828-ai-identity-v1',
-        'assets/inpatient-drug-identity.js?v=20260828-brand-preserve-v3',
-        'assets/inpatient-order-review.js?v=20260910-unified-review-v1'
+        'assets/inpatient_medicines_20260707.js?v=20261118-stock-ids',
+        'assets/inpatient-drug-identity.js?v=20261118-stock-ids',
+        'assets/inpatient-order-review.js?v=20261118-stock-ids'
       ]
     },
     'petct-dose': {
       styles: [],
       scripts: [
         'assets/petct_batch_calculator.js?v=20260802-formula-only',
-        'assets/petct-qc-calculator.js?v=20260914-qc-v1',
-        'assets/petct-qc-supabase-config.js?v=20260918-qc-live-v2',
-        'assets/petct-qc.js?v=20260918-clean-copy-v4',
-        'assets/petct-tool.js?v=20260914-batch-only-v1'
+        'assets/petct-tool.js?v=20261118-batch-only'
       ]
     },
     hepatotoxicity: {
@@ -137,14 +127,11 @@
       scripts: ['assets/pregnancy_lactation.js?v=20260822-lazy-v1']
     },
     'pediatric-dose': {
-      styles: [
-        'assets/stock_clinical_tools.css?v=20260814-direct-sources-v6',
-        'assets/pediatric-dosing.css?v=20260910-pkpd-mic-v1'
-      ],
+      styles: ['assets/stock_clinical_tools.css?v=20261118-pediatric-catalog'],
       scripts: [
-        'assets/stock_clinical_data_20260814.js?v=20260822-pediatric-expansion-v1',
-        'assets/stock_clinical_tools.js?v=20260918-pediatric-audit-v2',
-        'assets/pediatric-dosing.js?v=20260910-pkpd-mic-v1'
+        'assets/stock_clinical_data_20260814.js?v=20261118-pediatric-catalog',
+        'assets/stock_pediatric_mic.js?v=20261118-pediatric-catalog',
+        'assets/stock_clinical_tools.js?v=20261118-pediatric-catalog'
       ]
     },
     'injectable-guide': {
@@ -158,22 +145,22 @@
       styles: [],
       scripts: [
         'assets/pharmacovigilance_alerts_data.js?v=20260711',
-        'assets/pharmacovigilance_auto_data.js?v=20261209183840',
+        'assets/pharmacovigilance_auto_data.js',
         'assets/pharmacovigilance_bulletin_76_data.js?v=20260804',
         'assets/pharmacovigilance_auto_editor.js?v=20260823-concise-summary-v2',
-        'assets/pharmacovigilance_integration.js?v=20260823-concise-summary-v2'
+        'assets/pharmacovigilance_integration.js?v=20261118-silent-adr'
       ]
     },
     'icd10-bhyt': {
-      styles: [],
+      styles: ['assets/icd-workspace.css?v=20261201-profile-scroll'],
       scripts: [
         'assets/data.js',
-        'assets/inpatient_medicines_20260707.js',
+        'assets/inpatient_medicines_20260707.js?v=20261118-stock-ids',
         'assets/drug_profiles_305_vpmed_20260710.js',
         'assets/icd10_verified_profiles_20260710.js',
         'assets/infusion_guide_update_20260709.js',
         'assets/icd10_byt2026_data.js?v=20260824-icd10-bhyt-enable-v1',
-        'assets/icd10_bhyt_lookup.js?v=20260824-icd10-bhyt-enable-v1'
+        'assets/icd10_bhyt_lookup.js?v=20261201-profile-scroll'
       ]
     }
   });
@@ -185,10 +172,7 @@
   let deferredInstallPrompt = null;
   let calculationCompleted = false;
   let serviceWorkerRegistration = null;
-  let isReloadingForWorker = false;
-  let hadServiceWorkerController = Boolean(navigator.serviceWorker?.controller);
   let cachedClinicalState = null;
-  let activeClinicalFeature = false;
   let announcedDataVersion = '';
 
   function clientAwareUrl(url) {
@@ -234,7 +218,7 @@
       region.id = 'vpmedShellToasts';
       region.className = 'vpmed-shell-toasts';
       region.setAttribute('aria-live', 'polite');
-      (document.getElementById('clinical-workspace') || document.body).appendChild(region);
+      document.body.appendChild(region);
     }
     const item = document.createElement('div');
     item.className = `vpmed-shell-toast ${options.tone || ''}`.trim();
@@ -343,7 +327,7 @@
   function scheduleFeatureFrameMeasure(frame) {
     [0, 80, 250, 600].forEach((delay) => {
       window.setTimeout(() => {
-        if (!frame?.closest('#clinical-workspace .view')?.classList.contains('active')) return;
+        if (!frame?.closest('.view')?.classList.contains('active')) return;
         frame.contentWindow?.postMessage({type: 'vpmed:feature-frame-measure'}, '*');
         measureFeatureFrame(frame);
       }, delay);
@@ -375,7 +359,7 @@
     const frame = document.querySelector(`[data-feature-frame="${CSS.escape(name)}"]`);
     if (!frame || event.source !== frame.contentWindow) return;
     if (data.type === 'vpmed:feature-frame-height') {
-      if (!frame.closest('#clinical-workspace .view')?.classList.contains('active')) return;
+      if (!frame.closest('.view')?.classList.contains('active')) return;
       const height = Math.ceil(Number(data.height));
       if (!Number.isFinite(height) || height < 320 || height > 50000) return;
       frame.style.height = `${height + 2}px`;
@@ -383,7 +367,7 @@
       return;
     }
     if (data.type === 'vpmed:feature-frame-scroll') {
-      const ownerView = frame.closest('#clinical-workspace .view');
+      const ownerView = frame.closest('.view');
       if (!data.userInitiated || !ownerView?.classList.contains('active')) return;
       const offset = Math.max(0, Number(data.top) || 0);
       const top = window.scrollY + frame.getBoundingClientRect().top + offset;
@@ -406,42 +390,39 @@
 
   function showView(name, options = {}) {
     const target = document.getElementById(`view-${name}`);
+    document.body.classList.toggle('pharmacy-home-active', name === 'home');
     if (!target) throw new Error(`Thiếu vùng hiển thị cho module ${name}`);
     const viewChanged = !target.classList.contains('active');
-    document.querySelectorAll('#clinical-workspace .view').forEach((view) => view.classList.toggle('active', view === target));
-    document.querySelectorAll('#main-nav [data-view]').forEach((button) => button.classList.toggle('active', button.dataset.view === name));
+    document.querySelectorAll('.view').forEach((view) => view.classList.toggle('active', view === target));
+    document.querySelectorAll('.main-nav [data-view]').forEach((item) => {
+      const active = item.dataset.view === name && !item.dataset.scrollTarget;
+      item.classList.toggle('active', active);
+    });
     document.getElementById('mainNav')?.classList.remove('open');
-    if (!options.fromHistory) history.replaceState(null, '', `#clinical-${name}`);
+    document.getElementById('menuBtn')?.setAttribute('aria-expanded','false');
+    if (!options.fromHistory) history.replaceState(null, '', `#${name}`);
     const frame = target.querySelector('[data-feature-frame]');
     if (frame) scheduleFeatureFrameMeasure(frame);
     if (!options.preserveScroll && viewChanged) {
-      window.requestAnimationFrame(() => {
-        const section = document.getElementById('cong-cu-lam-sang');
-        const header = document.querySelector('.site-header');
-        const top = section ? window.scrollY + section.getBoundingClientRect().top - (header?.offsetHeight || 0) - 8 : 0;
-        window.scrollTo({top: Math.max(0, top), left: 0, behavior: 'auto'});
-      });
+      window.requestAnimationFrame(() => window.scrollTo({top: 0, left: 0, behavior: 'auto'}));
     }
   }
 
   async function openFeature(requestedName, options = {}) {
+    if (requestedName === 'interactions') {
+      await openFeature('home', {...options, fromHistory: true, preserveScroll: true});
+      const bulletin = document.getElementById('ban-tin');
+      bulletin?.dispatchEvent(new Event('vpmed-show-bulletin-interactions'));
+      bulletin?.scrollIntoView();
+      return;
+    }
+
     const name = requestedName;
     if (!FEATURE_BUNDLES[name]) {
       toast('Công cụ này chưa sẵn sàng.', {tone: 'warning'});
       return;
     }
-    const auth = window.KHOA_DUOC_AUTH;
-    if (auth && !auth.canAccessFeature(name)) {
-      if (auth.getState().status === 'loading') await auth.validate();
-      if (!auth.canAccessFeature(name)) {
-        auth.openLogin({message: 'Công cụ này dành cho tài khoản Khoa Dược. Vui lòng đăng nhập để tiếp tục.'});
-        toast('Cần đăng nhập tài khoản Khoa Dược để mở công cụ nội bộ.', {tone: 'warning'});
-        if (options.fromHistory) showView('home', {preserveScroll: options.preserveScroll});
-        return;
-      }
-    }
     setCardLoading(name, true);
-    if (name !== 'home' && name !== 'sources') activeClinicalFeature = true;
     emit(EVENT_NAMES.featureOpen, {feature: name, phase: 'loading', source: options.source || 'navigation'});
     try {
       await loadBundle(name);
@@ -477,7 +458,6 @@
 
   function prefetchFeature(name) {
     if (!connectionAllowsPrefetch()) return false;
-    if (window.KHOA_DUOC_AUTH && !window.KHOA_DUOC_AUTH.canAccessFeature(name)) return false;
     const bundle = FEATURE_BUNDLES[name];
     if (!bundle) return false;
     bundle.styles.forEach((url) => prefetchResource(url, 'style'));
@@ -500,7 +480,7 @@
       banner.setAttribute('role', 'status');
       banner.setAttribute('aria-live', 'polite');
       banner.hidden = true;
-      (document.getElementById('clinical-workspace') || document.body).prepend(banner);
+      document.body.prepend(banner);
     }
     return banner;
   }
@@ -547,7 +527,7 @@
     banner.className = 'vpmed-shell-banner';
     banner.hidden = true;
     banner.innerHTML = '<div><strong>Cài VPMED Dược lâm sàng</strong><span>Mở nhanh hơn và dùng App Shell khi mất mạng.</span></div><div class="vpmed-shell-banner-actions"><button type="button" data-install>Đề xuất cài app</button><button type="button" class="secondary" data-dismiss>Có thể để sau</button></div>';
-    (document.getElementById('clinical-workspace') || document.body).appendChild(banner);
+    document.body.appendChild(banner);
     banner.querySelector('[data-install]').addEventListener('click', async () => {
       if (!deferredInstallPrompt) return;
       deferredInstallPrompt.prompt();
@@ -574,44 +554,22 @@
     maybeShowInstallBanner();
   }
 
-  function showWorkerUpdateBanner(registration, detail = {}) {
+  function showWorkerUpdateBanner(detail) {
     let banner = document.getElementById('vpmedUpdateBanner');
     if (!banner) {
       banner = document.createElement('aside');
       banner.id = 'vpmedUpdateBanner';
       banner.className = 'vpmed-shell-banner vpmed-update-banner';
-      banner.innerHTML = '<div><strong data-update-title>Có phiên bản ứng dụng mới</strong><span data-update-copy>Tải lại để dùng phiên bản mới nhất.</span></div><div class="vpmed-shell-banner-actions"><button type="button" data-refresh>Cập nhật ngay</button><button type="button" class="secondary" data-dismiss>Để sau</button></div>';
-      (document.getElementById('clinical-workspace') || document.body).appendChild(banner);
-      banner.querySelector('[data-dismiss]').addEventListener('click', () => { banner.hidden = true; });
+      banner.innerHTML = '<div><strong>Có phiên bản ứng dụng mới</strong><span data-update-copy></span></div><div class="vpmed-shell-banner-actions"><button type="button" data-refresh>Cập nhật ngay</button><button type="button" class="secondary" data-dismiss>Để sau</button></div>';
+      document.body.appendChild(banner);
     }
-    const version = String(detail.version || '').trim();
-    const dataVersion = String(detail.dataVersion || '').trim();
-    const displayVersion = String(detail.displayVersion || '').trim();
-    const isClinicalDataUpdate = detail.kind === 'clinical-data';
-    const title = banner.querySelector('[data-update-title]');
-    const copy = banner.querySelector('[data-update-copy]');
-    if (title) title.textContent = isClinicalDataUpdate
-      ? 'Nguồn dữ liệu tra cứu có cập nhật'
-      : 'Có phiên bản ứng dụng mới';
-    if (copy) copy.textContent = isClinicalDataUpdate
-      ? 'Cập nhật để ứng dụng dùng cùng nguồn dữ liệu chuyên môn mới như bản web.'
-      : (displayVersion
-        ? `Phiên bản v${displayVersion} đã sẵn sàng. Tải lại để sử dụng.`
-        : 'Tải lại để dùng phiên bản mới nhất.');
-    banner.hidden = false;
-    banner.querySelector('[data-refresh]').onclick = () => {
-      if (isClinicalDataUpdate && dataVersion && window.VPMED_UPDATE_NOTIFIER?.applyDataUpdate) {
-        window.VPMED_UPDATE_NOTIFIER.applyDataUpdate(dataVersion, version);
-        return;
-      }
-      if (version && window.VPMED_UPDATE_NOTIFIER?.applyUpdate) {
-        window.VPMED_UPDATE_NOTIFIER.applyUpdate(version);
-        return;
-      }
-      const waiting = registration?.waiting || serviceWorkerRegistration?.waiting;
-      if (waiting) waiting.postMessage({type: 'SKIP_WAITING'});
-      else location.reload();
+    banner.querySelector('[data-update-copy]').textContent = `Phiên bản v${detail.displayVersion} đã sẵn sàng.`;
+    banner.querySelector('[data-refresh]').onclick = () => window.VPMED_UPDATE_NOTIFIER?.applyUpdate(detail.version);
+    banner.querySelector('[data-dismiss]').onclick = () => {
+      window.VPMED_UPDATE_NOTIFIER?.dismissUpdate(detail.majorUpdateVersion);
+      banner.hidden = true;
     };
+    banner.hidden = false;
   }
 
   function handleWorkerMessage(event) {
@@ -621,53 +579,24 @@
       renderConnectivity('cached-data', message);
       toast('Đang dùng bản dữ liệu y khoa ngoại tuyến.', {tone: 'warning', persistent: true});
     }
+    // Tương thích với service worker cũ còn hoạt động trên bản cài.
     if (message.type === 'VPMED_DATA_VERSION_AVAILABLE' && IS_INSTALLED_APP) {
-      const nextVersion = String(message.version || '').trim();
-      const previousVersion = String(message.previousVersion || '').trim();
-      if (!nextVersion || nextVersion === previousVersion || nextVersion === announcedDataVersion) return;
-      announcedDataVersion = nextVersion;
-      emit(EVENT_NAMES.dataVersionChanged, {
-        previousVersion,
-        version: nextVersion,
-        source: 'service-worker'
-      });
-      showWorkerUpdateBanner(serviceWorkerRegistration, {
-        kind: 'clinical-data',
-        dataVersion: nextVersion,
-        version: String(message.buildVersion || '').trim()
+      navigator.serviceWorker.controller?.postMessage({
+        type: 'APPLY_DATA_VERSION', version: message.version, clientMode: CLIENT_MODE
       });
       return;
     }
-    if (message.type === 'VPMED_DATA_VERSION_CHANGED') {
+    if (message.type === 'VPMED_DATA_VERSION_CHANGED' || message.type === 'VPMED_DATA_VERSION_APPLIED') {
       const nextVersion = String(message.version || '').trim();
       const previousVersion = String(message.previousVersion || '').trim();
       if (!nextVersion || nextVersion === previousVersion || nextVersion === announcedDataVersion) return;
       announcedDataVersion = nextVersion;
       renderConnectivity(navigator.onLine ? 'online' : 'offline');
       emit(EVENT_NAMES.dataVersionChanged, {
-        previousVersion: message.previousVersion,
-        version: message.version,
+        previousVersion,
+        version: nextVersion,
         source: 'service-worker'
       });
-      /* Khi người dùng còn ở trang chủ, áp dụng dữ liệu mới ngay bằng đúng một
-         lần tải lại. Nếu đã vào công cụ, chỉ nhắc một lần để tránh làm mất dữ liệu nhập. */
-      const autoReloadKey = 'vpmed_auto_data_reload_version_v1';
-      if (!activeClinicalFeature && navigator.onLine && sessionStorage.getItem(autoReloadKey) !== nextVersion) {
-        sessionStorage.setItem(autoReloadKey, nextVersion);
-        location.reload();
-        return;
-      }
-      /* Chờ notifier chính xử lý trước. Chỉ hiện cảnh báo dữ liệu riêng khi
-         không có bản ứng dụng mới, bảo đảm cùng lúc chỉ có một thông báo cập nhật. */
-      window.setTimeout(() => {
-        if (document.getElementById('vpmedUpdateBanner') || serviceWorkerRegistration?.waiting) return;
-        toast('Dữ liệu y khoa trên máy chủ đã có phiên bản mới. Tải lại trước khi tiếp tục đối chiếu điều trị.', {
-          tone: 'warning',
-          persistent: true,
-          actionLabel: 'Tải lại dữ liệu',
-          onAction: () => location.reload()
-        });
-      }, 350);
     }
   }
 
@@ -675,34 +604,15 @@
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
     try {
-      const registration = await navigator.serviceWorker.register('sw.js', {
-        scope: './',
-        updateViaCache: 'none'
-      });
+      const registration = await navigator.serviceWorker.register('sw.js', {scope: './'});
       serviceWorkerRegistration = registration;
-      registration.update().catch(() => {});
       navigator.serviceWorker.controller?.postMessage({type: 'REGISTER_CLIENT_MODE', clientMode: CLIENT_MODE});
       navigator.serviceWorker.ready.then(() => {
         navigator.serviceWorker.controller?.postMessage({type: 'REGISTER_CLIENT_MODE', clientMode: CLIENT_MODE});
       }).catch(() => {});
-      if (!IS_INSTALLED_APP && registration.waiting && navigator.serviceWorker.controller) showWorkerUpdateBanner(registration);
-      registration.addEventListener('updatefound', () => {
-        const worker = registration.installing;
-        worker?.addEventListener('statechange', () => {
-          if (!IS_INSTALLED_APP && worker.state === 'installed' && navigator.serviceWorker.controller) showWorkerUpdateBanner(registration);
-        });
-      });
       navigator.serviceWorker.addEventListener('message', handleWorkerMessage);
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         navigator.serviceWorker.controller?.postMessage({type: 'REGISTER_CLIENT_MODE', clientMode: CLIENT_MODE});
-        if (IS_INSTALLED_APP) return;
-        if (!hadServiceWorkerController) {
-          hadServiceWorkerController = true;
-          return;
-        }
-        if (isReloadingForWorker) return;
-        isReloadingForWorker = true;
-        location.reload();
       });
     } catch (error) {
       console.warn('[VPMED] Không đăng ký được Service Worker:', error);
@@ -716,9 +626,15 @@
       const name = trigger.dataset.open || trigger.dataset.view || trigger.dataset.go;
       if (!name) return;
       event.preventDefault();
-      openFeature(name, {source: trigger.dataset.open ? 'feature-card' : 'navigation'});
+      openFeature(name, {
+        source: trigger.dataset.open ? 'feature-card' : 'navigation',
+        preserveScroll: Boolean(trigger.dataset.scrollTarget)
+      }).then(() => {
+        if (trigger.dataset.scrollTarget) {
+          document.getElementById(trigger.dataset.scrollTarget)?.scrollIntoView({block: 'start', behavior: 'smooth'});
+        }
+      });
     }, true);
-    document.getElementById('menuBtn')?.addEventListener('click', () => document.getElementById('mainNav')?.classList.toggle('open'));
     const intentHandler = (event) => {
       const trigger = event.target.closest?.('[data-open]');
       if (trigger && !trigger.disabled) schedulePrefetch(trigger.dataset.open);
@@ -726,16 +642,25 @@
     document.addEventListener('pointerenter', intentHandler, true);
     document.addEventListener('focusin', intentHandler);
     document.addEventListener('touchstart', intentHandler, {passive: true, capture: true});
-    window.addEventListener('popstate', () => openFeature(featureFromHash(), {source: 'history', fromHistory: true}));
+    window.addEventListener('popstate', () => openLocation('history'));
+  }
+
+  function openLocation(source) {
+    const hash = location.hash;
+    const options = {source, fromHistory: true, preserveScroll: source === 'initial'};
+    if (hash && hash !== '#huong-dan-su-dung' && (window.VPMED_IS_PUBLIC_ROUTE?.(hash) || hash === '#danh-muc-tai-lieu')) {
+      return openFeature('home', {...options, preserveScroll: true}).then(() => {
+        document.getElementById(hash.slice(1))?.scrollIntoView();
+      });
+    }
+    return openFeature(hash.slice(1) || 'home', options);
   }
 
   function bindLifecycle() {
     window.addEventListener('message', handleFeatureFrameMessage);
     window.addEventListener('vpmed:app-update-available', (event) => {
       const detail = event.detail || {};
-      if (!IS_INSTALLED_APP || detail.kind === 'clinical-data') {
-        showWorkerUpdateBanner(serviceWorkerRegistration, detail);
-      }
+      if (detail.kind === 'application' && detail.majorUpdateVersion) showWorkerUpdateBanner(detail);
     });
     window.addEventListener('online', () => {
       renderConnectivity('online');
@@ -762,11 +687,6 @@
     });
   }
 
-  function featureFromHash() {
-    const raw = decodeURIComponent(String(location.hash || '').replace(/^#/, ''));
-    return raw.startsWith('clinical-') ? raw.slice('clinical-'.length) : 'home';
-  }
-
   function initialize() {
     markInstalledContextUrl();
     markInitialResources();
@@ -786,12 +706,41 @@
     renderConnectivity(navigator.onLine ? 'online' : 'offline');
     registerServiceWorker();
     emit(EVENT_NAMES.shellReady, {features: Object.keys(FEATURE_BUNDLES)});
-    openFeature(featureFromHash(), {source: 'initial', fromHistory: true, preserveScroll: !String(location.hash || '').startsWith('#clinical-')});
+    openLocation('initial');
     /* Làm ấm bộ dữ liệu dùng chung của mô-đun liều thận khi mạng đủ nhanh.
        Việc này diễn ra lúc trình duyệt rảnh, không chặn hiển thị trang chủ. */
     schedulePrefetch('dose');
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, {once: true});
-  else initialize();
+  function startAfterAuthorization() {
+    if (document.documentElement.classList.contains('vpmed-auth-checking')) {
+      window.addEventListener('vpmed-auth-ready', startAfterAuthorization);
+      window.addEventListener('vpmed-auth-offline', startAfterAuthorization);
+      return;
+    }
+    window.removeEventListener('vpmed-auth-ready', startAfterAuthorization);
+    window.removeEventListener('vpmed-auth-offline', startAfterAuthorization);
+    initialize();
+  }
+
+  function start() {
+    const nav = document.getElementById('mainNav');
+    const toggle = document.getElementById('menuBtn');
+    toggle?.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(nav.classList.toggle('open'))));
+    nav?.addEventListener('click', (event) => {
+      if (event.target.closest('a[href^="#"]')) {
+        nav.classList.remove('open');
+        toggle?.setAttribute('aria-expanded','false');
+      }
+    });
+    const state = document.documentElement.classList;
+    if (state.contains('vpmed-auth-checking') && !state.contains('vpmed-private-entry')) {
+      markInitialResources();
+      loadBundle('home').catch((error) => console.error('[VPMED] Không thể tải trang Khoa Dược', error));
+    }
+    startAfterAuthorization();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once: true});
+  else start();
 })();

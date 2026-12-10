@@ -1,0 +1,62 @@
+#view-icd10-bhyt .icd-workspace-nav {
+  display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;
+}
+#view-icd10-bhyt .icd-workspace-nav button[aria-pressed="true"] {
+  background:#126b67;color:white;
+}
+#view-icd10-bhyt .icd-workspace {
+  display:grid;grid-template-columns:minmax(0,2fr) minmax(255px,1fr);
+  gap:16px;align-items:start;
+}
+#view-icd10-bhyt [hidden] {display:none!important}
+#view-icd10-bhyt :is(.icd-search-panel,.icd-check-panel) {min-width:0;margin:0}
+#view-icd10-bhyt :is(.icd-search-panel,.icd-check-panel) h2 {margin:0 0 16px;color:#17514f}
+#view-icd10-bhyt :is(.icd-refine,#icdCheckForm) {display:grid;gap:10px}
+#view-icd10-bhyt .icd-refine {grid-template-columns:1.2fr 1fr .75fr;margin-top:12px}
+#view-icd10-bhyt :is(.icd-refine,#icdCheckForm) label {display:grid;gap:5px}
+#view-icd10-bhyt :is(.icd-refine,#icdCheckForm) :is(input,select) {width:100%;min-width:0}
+#view-icd10-bhyt .icd-code-grid {grid-template-columns:minmax(0,1fr)}
+#view-icd10-bhyt .icd-code-card {overflow-wrap:anywhere}
+#view-icd10-bhyt .icd-code-card b {background:#126b67}
+#view-icd10-bhyt .icd-code-card details {margin-top:8px}
+#view-icd10-bhyt .icd-code-card details p {white-space:pre-line}
+#view-icd10-bhyt .icd-result-count {color:#3c5e61;margin:12px 0 0}
+#view-icd10-bhyt .icd-paging {display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:12px}
+#view-icd10-bhyt #icdCheckResult:not(:empty) {margin-top:14px}
+@media(max-width:850px) {
+  #view-icd10-bhyt .icd-workspace {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px) {
+  #view-icd10-bhyt .icd-refine {grid-template-columns:minmax(0,1fr)}
+}
+#view-icd10-bhyt .icd-direct-results {max-height:52vh;overflow:auto;scrollbar-gutter:stable;padding:2px}
+#view-icd10-bhyt .icd-direct-results:focus-visible {outline:2px solid #126b67;outline-offset:2px}
+
+#icd-stock .icd-stock-result {
+  width:100%;font:inherit;text-align:left;cursor:pointer;
+}
+#icd-stock .icd-stock-result[aria-pressed="true"] {
+  background:#ecf7f5;border-color:#26847c;
+}
+#icd-stock .icd-stock-result:focus-visible {outline:2px solid #126b67;outline-offset:-2px}
+#icd-stock .icd-stock-result b {flex:none;font-size:.75rem}
+#icd-stock .icd-stock-result strong {min-width:0}
+#icd-stock .icd-stock-profile {overflow-wrap:anywhere}
+#icd-stock .icd-stock-profile .icd-clinical-grid {grid-template-columns:minmax(0,1fr)}
+#icd-stock .icd-stock-warning {margin-top:12px}
+#icd-med-profile-title {scroll-margin-top:130px}
+@media(max-width:460px) {
+  #icd-stock .icd-stock-result > div {flex-wrap:wrap;gap:6px}
+}
+
+#icd-stock .icd-stock-details {
+  max-height:clamp(12rem,46vh,30rem);
+  overflow:auto;
+  scrollbar-gutter:stable;
+  padding:0 6px 2px 2px;
+  border-top:1px solid #d9e8f2;
+}
+#icd-stock .icd-stock-details:focus-visible {
+  outline:2px solid #126b67;
+  outline-offset:2px;
+}

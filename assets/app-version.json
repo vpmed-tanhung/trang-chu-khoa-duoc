@@ -1,10 +1,10 @@
 {
-  "version": "2026.09.18.93",
-  "displayVersion": "5.9.10",
-  "updatedAt": "2026-09-18T20:30:00+07:00",
-  "note": "Tinh gọn giao diện lịch sử PET/CT QC; giữ nguyên đồng bộ Supabase.",
-  "buildId": "v5.9.10-qc-copy-clean-20260918-93",
-  "clinicalDataVersion": "sha256-058cca1983e778d64236598f",
-  "previousVersion": "2026.09.18.92",
-  "previousDisplayVersion": "5.9.9"
+  "version": "2026.12.10.1",
+  "displayVersion": "5.8.26",
+  "updatedAt": "2026-12-10T08:06:00+07:00",
+  "note": "Sửa luồng mở PDF trên thiết bị di động; cập nhật bộ nhớ đệm ứng dụng.",
+  "buildId": "v5.8.26-2026.12.10.1",
+  "clinicalDataVersion": "sha256-44a28a13708ac571934c11ee",
+  "previousVersion": "2026.12.02.2",
+  "previousDisplayVersion": "5.8.25"
 }

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#075f9f">
+  <title>Xem tài liệu PDF | VPMED</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{min-height:100%;margin:0}
+    body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#17324a;background:#f2f6fa}
+    main{width:min(680px,100%);margin:0 auto;padding:clamp(18px,5vw,36px)}
+    .panel{padding:clamp(18px,5vw,30px);background:#fff;border:1px solid #dce7ef;border-radius:16px;box-shadow:0 8px 28px rgba(20,55,80,.08)}
+    h1{margin:0 0 12px;font-size:clamp(21px,5vw,28px);line-height:1.25;color:#075f9f}
+    p{margin:8px 0 16px}
+    a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 16px;border-radius:10px;background:#075f9f;color:#fff;text-decoration:none;font-weight:700;overflow-wrap:anywhere}
+    a:focus-visible{outline:3px solid #55a9df;outline-offset:3px}
+    [hidden]{display:none!important}
+    .muted{color:#607589;font-size:14px}
+    @media(max-width:480px){main{padding:12px}.panel{border-radius:12px}}
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.3" integrity="sha384-l8ah+VgaWtk1mvOe9VC+OirC6qHFF4yH7l7mKRidV9MSti3E9F463bMp6ZVN4kuC" crossorigin="anonymous"></script>
+  <script defer src="assets/vpmed-access.js?v=20261210-mobile-pdf"></script>
+  <script defer src="assets/pharmacy-pdf.js?v=20261210-mobile-pdf"></script>
+</head>
+<body>
+  <main>
+    <section class="panel" aria-live="polite">
+      <h1>Xem tài liệu PDF</h1>
+      <p id="library-pdf-status" role="status">Đang xác thực và chuẩn bị tài liệu…</p>
+      <p class="muted" id="library-pdf-help">Nếu trình duyệt không tự mở tệp, hãy dùng nút bên dưới.</p>
+      <a id="library-pdf-direct" hidden target="_self" rel="noopener">Mở tệp PDF</a>
+      <p><a href="./#ban-tin" style="background:#e8f2f9;color:#075f9f">Quay lại thư viện tài liệu</a></p>
+      <noscript>Cần bật JavaScript để mở tài liệu PDF.</noscript>
+    </section>
+  </main>
+</body>
+</html>

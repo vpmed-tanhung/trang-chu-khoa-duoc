@@ -35,8 +35,14 @@ assert.ok(!source.includes('Math.min(crcl, egfr)'), 'Không được lấy min(C
 assert.ok(source.includes("age<18||age>120"), 'Mọi luồng dùng engine phải bắt buộc tuổi người lớn');
 assert.ok(source.includes('Kết quả tách biệt — không trộn CrCl với eGFR'));
 
-// cong-cu-duoc-lam-sang.html đã bị xóa khỏi dự án (trang lẻ không còn dùng);
-// các kiểm tra dưới đây chỉ còn xác nhận engine dùng chung và index.html.
+const html = fs.readFileSync(path.join(root, 'cong-cu-duoc-lam-sang.html'), 'utf8');
+assert.ok(html.includes('id="rn-age" placeholder="65" min="18" max="120"'));
+assert.ok(html.includes('id="abx-age" placeholder="65" min="18" max="120"'));
+assert.ok(html.includes('id="rn-egfr-absolute-val"'));
+assert.ok(html.includes('id="abx-egfr-absolute-val"'));
+assert.ok(html.includes('CrCl không có phân độ G1–G5'));
+assert.ok(!html.includes('Bảng phân loại mức độ suy thận theo CrCl'));
+assert.ok(!html.includes('Suy thận vừa — CKD G3'));
 
 const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const unified = fs.readFileSync(path.join(root, 'assets', 'unified.js'), 'utf8');
