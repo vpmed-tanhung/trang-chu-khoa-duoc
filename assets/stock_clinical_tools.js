@@ -2,19 +2,15 @@
   'use strict';
   const data=window.VPMED_STOCK_CLINICAL;
   if(!data)return;
-  const micCalculator=window.VPMED_PEDIATRIC_MIC;
 
   const esc=(value)=>String(value??'').replace(/[&<>"']/g,(char)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const norm=(value)=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const format=(value,digits=1)=>Number(value).toLocaleString('vi-VN',{maximumFractionDigits:digits,minimumFractionDigits:Number.isInteger(value)?0:Math.min(1,digits)});
   const sourceLinks=(sources)=>`<div class="stock-source-links">${(sources||[]).map((source)=>`<a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)} ↗</a>`).join('')}</div>`;
-  const stockList=(stock)=>`<div class="stock-stock-list">${stock.map((item)=>`<div class="stock-stock-item"><b>${esc(item.name)} — ${esc(item.strength)}</b><small>${item.code?`${esc(item.code)} · `:''}${item.hisIds?.length?`HIS ${esc(item.hisIds.join(', '))} · `:''}${esc(item.route)} · ${esc(item.active)}</small>${item.inventoryStatus==='web'?'<small>Danh mục website · chưa có bản ghi tương ứng trong bảng kho mới.</small>':''}${item.note?`<small>${esc(item.note)}</small>`:''}</div>`).join('')}</div>`;
+  const stockList=(stock)=>`<div class="stock-stock-list">${stock.map((item)=>`<div class="stock-stock-item"><b>${esc(item.name)} — ${esc(item.strength)}</b><small>${esc(item.code)} · ${esc(item.route)} · ${esc(item.active)}</small></div>`).join('')}</div>`;
 
   function ruleMatchesAge(rule,ageMonths){
-    return (rule.minAgeMonths==null||ageMonths>=rule.minAgeMonths)&&
-      (rule.minAgeMonthsExclusive==null||ageMonths>rule.minAgeMonthsExclusive)&&
-      (rule.maxAgeMonths==null||ageMonths<=rule.maxAgeMonths)&&
-      (rule.maxAgeMonthsExclusive==null||ageMonths<rule.maxAgeMonthsExclusive);
+    return (rule.minAgeMonths==null||ageMonths>=rule.minAgeMonths)&&(rule.maxAgeMonths==null||ageMonths<=rule.maxAgeMonths);
   }
 
   function neonatalRuleMatches(rule,pma,pna){
@@ -40,10 +36,6 @@
   }
 
   const pediatricClinicalSources={
-    bytAntimicrobial:{title:'Bộ Y tế — Hướng dẫn sử dụng kháng sinh (708/QĐ-BYT)',url:'https://kcb.vn/van-ban/tai-lieu-huong-dan-su-dung-khang-sinh.html',type:'Hướng dẫn Bộ Y tế',scope:'Cơ sở sử dụng PK/PD và kháng sinh đồ.'},
-    eucastAst:{title:'EUCAST — Diễn giải S, I và R',url:'https://www.eucast.org/bacteria/clinical-breakpoints-and-interpretation/definition-of-s-i-and-r/',type:'Chuẩn vi sinh',scope:'Diễn giải EUCAST; giữ nguyên phân loại trên phiếu labo.'},
-    vancoConsensus:{title:'ASHP/IDSA/PIDS/SIDP — TDM vancomycin trong nhiễm MRSA nặng',url:'https://www.idsociety.org/practice-guideline/vancomycin',type:'Đồng thuận chuyên khoa',scope:'Đích AUC₂₄, MIC đo bằng BMD và an toàn trên thận.'},
-    vancoRch:{title:'Royal Children’s Hospital Melbourne — Vancomycin',url:'https://www.rch.org.au/clinicalguide/guideline_index/vancomycin/',type:'Phác đồ Nhi khoa',scope:'Phạm vi TDM, điều kiện hiệu chỉnh và ngưỡng cần hội chẩn.'},
     nhiAmox:{title:'Bệnh viện Nhi Trung ương — Tỷ lệ phối hợp và chế độ liều cao amoxicillin',url:'https://benhviennhitrunguong.gov.vn/ty-le-phoi-hop-amoxicilin-acid-clavulanic-va-che-do-lieu-cao-amoxicilin-trong-nhi-khoa.html',type:'Chuyên khảo bệnh viện',scope:'Liều tính theo amoxicillin; tiêu chí và lựa chọn tỷ lệ clavulanate khi dùng liều cao.'},
     nhiFluoroquinolone:{title:'Bệnh viện Nhi Trung ương — Sử dụng fluoroquinolon trong Nhi khoa',url:'https://benhviennhitrunguong.gov.vn/su-dung-khang-sinh-fluoroquinolon-trong-nhi-khoa.html',type:'Chuyên khảo bệnh viện',scope:'Giới hạn chỉ định, vai trò ciprofloxacin/levofloxacin và yêu cầu cân nhắc lựa chọn an toàn hơn.'},
     nhiTmpSmx:{title:'Bệnh viện Nhi Trung ương — Sử dụng trimethoprim/sulfamethoxazole trên trẻ em',url:'https://benhviennhitrunguong.gov.vn/su-dung-trimethoprim-sulfamethoxazole-tren-tre-em.html',type:'Chuyên khảo bệnh viện',scope:'Chỉ định theo bệnh cảnh; liều được quy đổi theo thành phần trimethoprim.'},
@@ -63,10 +55,9 @@
     'amoxicillin-clavulanate':{
       default:{indication:'Nhiễm khuẩn do vi khuẩn nhạy cảm với amoxicillin/clavulanate; ưu tiên chế phẩm Nhi phù hợp.',criteria:'Xác nhận tuổi, chức năng thận, khả năng uống và hàm lượng amoxicillin/clavulanate của đúng chế phẩm.',sources:['nhiAmox']},
       rules:{
-        'under-3m':{indication:'Nhiễm khuẩn nhạy cảm cần điều trị đường uống ở nhũ nhi dưới 3 tháng thuộc bảng Nhi khoa của công cụ.',criteria:'Xác nhận phù hợp điều trị đường uống và có đúng hỗn dịch theo nhãn.'},
-        mild:{indication:'Nhiễm khuẩn nhẹ hoặc vừa có chỉ định amoxicillin/clavulanate.',criteria:'Chọn đúng dạng và tỷ lệ theo nhãn. Đánh giá dị ứng beta-lactam và kháng sinh đồ.'},
-        standard:{indication:'Viêm tai giữa, viêm xoang, nhiễm khuẩn hô hấp dưới hoặc nhiễm khuẩn nặng hơn còn phù hợp đường uống.',criteria:'Đánh giá chỉ định và dùng đúng tỷ lệ của hỗn dịch. Chuyển rà soát chuyên khoa nếu bệnh nhi cần xử trí nội trú.',sources:['nhiAmox']},
-        'high-dose':{indication:'Viêm tai giữa cấp đáp ứng tiêu chí dùng phối hợp liều cao của Hội Nhi khoa Việt Nam hoặc thất bại với amoxicillin ban đầu.',criteria:'Cần đúng chế phẩm 600/42,9 mg mỗi 5 mL và đối chiếu tiêu chí của chế phẩm, chức năng thận và tải clavulanic acid; giới hạn của nhánh này là 10 mg/kg/24 giờ.',sources:['nhiAmox']}
+        'under-3m':{indication:'Nhiễm khuẩn nhạy cảm cần điều trị đường uống ở trẻ từ 1 đến dưới 3 tháng.',criteria:'Chỉ dùng khi có hỗn dịch Nhi phù hợp; kho hiện chỉ có viên 500/125 mg nên không tự bẻ hoặc nghiền để quy đổi.'},
+        standard:{indication:'Liều thường quy cho nhiễm khuẩn nhạy cảm, gồm bệnh cảnh hô hấp khi amoxicillin/clavulanate là lựa chọn phù hợp.',criteria:'Không có tiêu chí dùng liều cao phế cầu; đánh giá dị ứng beta-lactam và kháng sinh đồ nếu có.',sources:['nhiCap','nhiAmox']},
+        'high-dose':{indication:'Liều cao amoxicillin cho bệnh cảnh cần tăng phơi nhiễm với phế cầu giảm nhạy cảm, như một số ca viêm tai giữa, viêm xoang hoặc viêm phổi.',criteria:'Trẻ ≥3 tháng, chức năng thận bình thường và có tiêu chí lâm sàng dùng liều cao; ưu tiên tỷ lệ amoxicillin:clavulanate 14:1 hoặc 16:1 để hạn chế clavulanate.',sources:['nhiAmox']}
       }
     },
     'ampicillin-sulbactam':{default:{indication:'Nhiễm khuẩn do vi khuẩn nhạy cảm, gồm một số trường hợp viêm phổi cộng đồng Nhi khoa cần đường tĩnh mạch.',criteria:'Chọn khi phổ beta-lactam/beta-lactamase inhibitor phù hợp; lấy bệnh phẩm và xuống thang theo kháng sinh đồ.',sources:['nhiCap']}},
@@ -103,7 +94,7 @@
         ntm:{indication:'Nhiễm Mycobacteria không lao trong phác đồ phối hợp chuyên khoa.',criteria:'Xác nhận căn nguyên, phác đồ phối hợp và kế hoạch TDM/Bayesian trước khi dùng.',sources:['bv108Aminoglycoside']}
       }
     },
-    cefixime:{default:{indication:'Nhiễm khuẩn do vi khuẩn nhạy cảm ở trẻ từ 6 tháng, khi cefixime đường uống là lựa chọn phù hợp.',criteria:'Đối chiếu kháng sinh đồ và dạng bào chế. Trong viêm tai giữa, nguồn liều yêu cầu dạng hỗn dịch hoặc viên nhai.',sources:['ucsfOralCephalosporin']}},
+    cefixime:{default:{indication:'Nhiễm khuẩn do vi khuẩn nhạy cảm ở trẻ từ 6 tháng, khi cefixime đường uống là lựa chọn phù hợp.',criteria:'Đối chiếu kháng sinh đồ/dịch tễ và dạng bào chế; kho chỉ có viên 200 mg, không có hỗn dịch Nhi.',sources:['ucsfOralCephalosporin']}},
     cefotaxime:{
       default:{indication:'Nhiễm khuẩn vừa đến nặng cần cephalosporin thế hệ 3 đường tiêm và tác nhân nhạy cảm cefotaxime.',criteria:'Đánh giá dị ứng beta-lactam, vị trí nhiễm, kháng sinh đồ và chức năng thận; không dùng đơn trị Pseudomonas.',sources:['rchAntimicrobial']},
       rules:{meningitis:{indication:'Viêm màng não hoặc nhiễm khuẩn đe dọa tính mạng cần mức liều cao cefotaxime.',criteria:'Chẩn đoán bệnh cảnh nặng/CNS đã xác định; hội chẩn chuyên khoa và đánh giá phối hợp vancomycin khi phù hợp.',sources:['rchAntimicrobial']}}
@@ -148,7 +139,6 @@
   }
 
   function ruleKind(rule){
-    if(rule.kind)return rule.kind;
     if(conditionalRuleIds.has(rule.id)||conditionalRuleIds.has(rule.regimen))return 'conditional';
     if(rule.id==='enteral'||rule.id==='iv')return 'route';
     return 'baseline';
@@ -163,25 +153,10 @@
     return mode==='neonate'?'Liều Sơ sinh theo PMA và tuổi sau sinh':'Liều theo tuổi';
   }
 
-  function missingPmaForRule(rule,context){
-    return !context.hasValidPma&&(rule.maxPmaWeeks!=null||
-      (rule.minPmaWeeks!=null&&context.minPossiblePma<rule.minPmaWeeks));
-  }
-
-  function childRuleMatches(rule,context,weight){
-    return ruleMatchesAge(rule,context.months)&&
-      (rule.minWeightKg==null||weight>=rule.minWeightKg)&&
-      (rule.maxWeightKg==null||weight<=rule.maxWeightKg)&&
-      (rule.maxWeightKgExclusive==null||weight<rule.maxWeightKgExclusive);
-  }
-
-  function eligibleRules(drug,context,weight){
-    const pma=context.hasValidPma?context.pma:context.minPossiblePma;
+  function eligibleRules(drug,context){
     const rules=context.mode==='neonate'
       ?drug.neonatalRules.filter((rule)=>neonatalRuleMatches(rule,context.pma,context.days))
-      :drug.childRules.filter((rule)=>childRuleMatches(rule,context,weight)&&!missingPmaForRule(rule,context)&&
-        (rule.minPmaWeeks==null||pma>=rule.minPmaWeeks)&&
-        (rule.maxPmaWeeks==null||pma<=rule.maxPmaWeeks));
+      :drug.childRules.filter((rule)=>ruleMatchesAge(rule,context.months));
     const priority={baseline:0,route:1,conditional:2};
     return rules.map((rule,index)=>({rule,index,kind:ruleKind(rule)}))
       .sort((a,b)=>priority[a.kind]-priority[b.kind]||a.index-b.index);
@@ -194,42 +169,17 @@
       criteria:'Xác nhận bệnh cảnh, dị ứng, chức năng gan–thận, bệnh phẩm và kháng sinh đồ trước khi áp dụng.',
       sources:[]
     };
-    const key=rule.clinicalKey||rule.id||rule.regimen||'';
+    const key=rule.id||rule.regimen||'';
     const specific=(group.rules||{})[key]||{};
     const sourceIds=[...(specific.sources||base.sources||[])];
     if(mode==='neonate'&&!sourceIds.includes('bv108Neonatal'))sourceIds.push('bv108Neonatal');
-    return {...base,...specific,...rule.clinical,sources:sourceIds.map((id)=>pediatricClinicalSources[id]).filter(Boolean)};
+    return {...base,...specific,sources:sourceIds.map((id)=>pediatricClinicalSources[id]).filter(Boolean)};
   }
 
   function evidenceCards(sources){
     const list=uniqueSources(sources);
     if(!list.length)return '';
     return `<div class="stock-evidence-list">${list.map((source)=>`<article class="stock-evidence-card"><span>${esc(source.type||'Nguồn đối chiếu')}</span><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)} ↗</a>${source.scope?`<small>${esc(source.scope)}</small>`:''}</article>`).join('')}</div>`;
-  }
-
-  function doseAmounts(rule,weight){
-    const dosesPerDay=rule.intervalHours&&24%rule.intervalHours===0?24/rule.intervalHours:null;
-    const lower=rule.dosePerKgDay==null?rule.doseMgKg:rule.dosePerKgDay/dosesPerDay;
-    const upper=rule.dosePerKgDayUpper==null?(rule.doseMgKgUpper??lower):rule.dosePerKgDayUpper/dosesPerDay;
-    const rawLower=rule.fixedDose??weight*lower;
-    const rawUpper=rule.fixedDose??weight*upper;
-    const cap=rule.maxMg??Infinity;
-    const finalLower=Math.min(rawLower,cap);
-    const finalUpper=Math.min(rawUpper,cap);
-    const unit=rule.doseUnit||'mg';
-    const digits=unit==='IU'?0:1;
-    const range=(low,high,precision)=>format(low,precision)+(low===high?'':`–${format(high,precision)}`);
-    return {
-      dose:`${range(finalLower,finalUpper,digits)} ${unit}`,
-      raw:`${range(rawLower,rawUpper,digits)} ${unit}`,
-      frequency:rule.singleDose?'Một liều duy nhất':`Mỗi ${rule.intervalHours} giờ`,
-      basis:rule.fixedDose!=null?'Liều cố định theo nhóm cân nặng'
-        :rule.dosePerKgDay!=null?`${range(rule.dosePerKgDay,rule.dosePerKgDayUpper??rule.dosePerKgDay,digits)} ${unit}/kg/24 giờ`
-        :`${range(lower,upper,2)} ${unit}/kg/lần`,
-      daily:dosesPerDay?`${range(finalLower*dosesPerDay,finalUpper*dosesPerDay,digits)} ${unit}/24 giờ`:'',
-      capped:rawUpper>cap,
-      maximum:rule.maxMg?`${format(cap,0)} ${unit}/lần`:''
-    };
   }
 
   function initPediatric(){
@@ -252,51 +202,11 @@
               <small class="stock-field-hint" id="stockPedAgeMode">Nhập tuổi để tự xác định bảng liều.</small>
             </label>
           </div>
-          <div id="stockPedPmaWrap" hidden>
-            <label>Tuổi sau kinh (PMA, tuần tròn)
-              <input id="stockPedPma" type="number" min="20" step="1" inputmode="numeric" placeholder="Ví dụ: 40" aria-describedby="stockPedPmaHint">
-            </label>
-            <small id="stockPedPmaHint" class="stock-field-hint">Cần nhập cho trẻ 0–28 ngày hoặc trẻ sinh non còn dưới 45 tuần PMA.</small>
-            <details>
-              <summary>Tính PMA từ tuổi thai lúc sinh</summary>
-              <div class="form-row">
-                <label>Tuần thai lúc sinh<input id="stockPedBirthWeeks" type="number" min="20" max="44" step="1" inputmode="numeric"></label>
-                <label>Ngày lẻ lúc sinh<input id="stockPedBirthDays" type="number" min="0" max="6" step="1" inputmode="numeric"></label>
-              </div>
-              <small class="stock-field-hint">Để trống ô PMA và nhập cả hai ô tuổi thai (ngày lẻ là 0 nếu tròn tuần). Dùng tuổi sau sinh chính xác theo ngày hoặc tuần tròn.</small>
-            </details>
-          </div>
-          <label>Kháng sinh<select id="stockPedDrug"></select></label>
-          <label id="stockPedConfirmationWrap" class="stock-ped-mic-check" hidden>
-            <input id="stockPedConfirmation" type="checkbox">
-            <span id="stockPedConfirmationLabel"></span>
+          <label id="stockPedPmaWrap" hidden>PMA (tuần) — chỉ nhập nếu trẻ còn &lt;45 tuần
+            <input id="stockPedPma" type="number" min="20" max="44" step="1" inputmode="numeric" placeholder="34">
+            <small class="stock-field-hint">Trẻ dưới 1 tháng cần PMA để tra bảng liều Sơ sinh.</small>
           </label>
-          <details id="stockPedMic" class="stock-ped-mic" hidden>
-            <summary>Đánh giá MIC và PK/PD</summary>
-            <label>Phân loại trên phiếu kháng sinh đồ
-              <select id="stockPedAst">
-                <option value="">Chưa nhập</option><option value="S">S · Nhạy</option>
-                <option value="I-eucast">I · EUCAST</option><option value="I-clsi">I · CLSI</option>
-                <option value="SDD">SDD · CLSI</option><option value="R">R · Kháng</option>
-                <option value="no-breakpoint">Chưa có breakpoint áp dụng</option>
-              </select>
-            </label>
-            <div class="form-row">
-              <label>Dấu trên phiếu<select id="stockPedMicOperator" aria-label="Dấu của kết quả MIC">
-                <option value="=">=</option><option value="&lt;">&lt;</option><option value="≤">≤</option>
-                <option value="&gt;">&gt;</option><option value="≥">≥</option>
-              </select></label>
-              <label>MIC (mg/L)<input id="stockPedMicValue" type="text" inputmode="decimal" placeholder="Ví dụ: 0,5"></label>
-            </div>
-            <label id="stockPedExposureWrap" hidden><span id="stockPedExposureLabel"></span><input id="stockPedExposure" type="text" inputmode="decimal"></label>
-            <label id="stockPedMicIntervalWrap" hidden>Khoảng cách liều của mô hình (giờ)<input id="stockPedMicInterval" type="text" inputmode="decimal"></label>
-            <small class="stock-field-hint" id="stockPedMicHint"></small>
-            <div id="stockPedVancoMic" hidden>
-              <label class="stock-ped-mic-check"><input id="stockPedMrsaBmd" type="checkbox"> MRSA nặng và MIC đo bằng vi pha loãng canh thang (BMD)</label>
-              <label>Liều duy trì hiện tại (mg/24 giờ, tùy chọn)<input id="stockPedCurrentDaily" type="text" inputmode="decimal"></label>
-              <label class="stock-ped-mic-check"><input id="stockPedStableTdm" type="checkbox"> AUC từ cùng phác đồ duy trì ổn định, chức năng thận ổn định, không lọc máu/ECMO</label>
-            </div>
-          </details>
+          <label>Kháng sinh<select id="stockPedDrug"></select></label>
           <p class="stock-ped-form-note">Hệ thống tự lọc bảng Nhi khoa/Sơ sinh và hiển thị bệnh cảnh áp dụng cho từng mức liều; không yêu cầu người dùng chọn “chỉ định/phác đồ”.</p>
           <button class="btn btn-primary full" id="stockPedCalculate" type="button">Tính liều và gợi ý theo nguồn</button>
           <button class="btn btn-soft full stock-ped-reset" id="stockPedReset" type="button">Reset / nhập ca mới</button>
@@ -310,11 +220,7 @@
           </section>
         </div>
       </div>
-      <p class="stock-audit-line stock-audit-compact stock-ped-footnote">${data.meta.counts.pediatricActives} hoạt chất có bảng tính · ${data.meta.counts.pediatricStockProducts} mã kho đối chiếu · Rà soát ${esc((data.meta.pediatricReviewedAt||data.meta.generatedAt).split('-').reverse().join('/'))}.</p>
-      ${data.pediatricReferenceOnly?.length?`<details class="section-card stock-ped-reference">
-        <summary>Thuốc tra theo hướng dẫn riêng (${data.pediatricReferenceOnly.length})</summary>
-        ${data.pediatricReferenceOnly.map((item)=>`<section><h3>${esc(item.name)}</h3><p>${esc(item.reason)}</p>${stockList(item.stock)}${evidenceCards(item.sources)}</section>`).join('')}
-      </details>`:''}`;
+      <p class="stock-audit-line stock-audit-compact stock-ped-footnote">Bộ lọc: ${data.meta.counts.pediatricActives} hoạt chất · ${data.meta.counts.pediatricStockProducts} thuốc trong kho · Rà soát ${esc(data.meta.generatedAt.split('-').reverse().join('/'))}. Mỗi kháng sinh hiển thị nguồn tính liều trực tiếp; bệnh cảnh và giới hạn sử dụng được tách rõ trong từng lựa chọn.</p>`;
 
     const drugSelect=root.querySelector('#stockPedDrug');
     const ageInput=root.querySelector('#stockPedAgeValue');
@@ -322,69 +228,27 @@
     const ageMode=root.querySelector('#stockPedAgeMode');
     const pmaWrap=root.querySelector('#stockPedPmaWrap');
     const pmaInput=root.querySelector('#stockPedPma');
-    const birthWeeksInput=root.querySelector('#stockPedBirthWeeks');
-    const birthDaysInput=root.querySelector('#stockPedBirthDays');
     const weightInput=root.querySelector('#stockPedWeight');
     const patientCodeInput=root.querySelector('#stockPedPatientCode');
     const result=root.querySelector('#stockPedResult');
-    const confirmation=root.querySelector('#stockPedConfirmation');
-    const confirmationWrap=root.querySelector('#stockPedConfirmationWrap');
-    const confirmationLabel=root.querySelector('#stockPedConfirmationLabel');
-    const micDetails=root.querySelector('#stockPedMic');
-    const astInput=root.querySelector('#stockPedAst');
-    const micOperator=root.querySelector('#stockPedMicOperator');
-    const micInput=root.querySelector('#stockPedMicValue');
-    const exposureInput=root.querySelector('#stockPedExposure');
-    const micInterval=root.querySelector('#stockPedMicInterval');
-    const mrsaBmd=root.querySelector('#stockPedMrsaBmd');
-    const currentDaily=root.querySelector('#stockPedCurrentDaily');
-    const stableTdm=root.querySelector('#stockPedStableTdm');
-    const micFields=[astInput,micOperator,micInput,exposureInput,micInterval,mrsaBmd,currentDaily,stableTdm];
     let auditAuth=null;
     let historyRows=[];
     let historyLoading=false;
     const historyModule='Tính liều kháng sinh Nhi';
 
     function ageContext(){
-      const ageValue=ageInput.value===''?NaN:Number(ageInput.value);
+      const ageRaw=String(ageInput.value||'').trim();
+      const pmaRaw=String(pmaInput.value||'').trim();
+      const ageValue=ageRaw===''?NaN:Number(ageRaw);
       const months=ageInMonths(ageValue,ageUnit.value);
       const days=ageInDays(ageValue,ageUnit.value);
+      const pma=pmaRaw===''?NaN:Number(pmaRaw);
       const hasValidAge=Number.isFinite(ageValue)&&ageValue>=0&&Number.isFinite(months);
-      const exactPna=['day','week'].includes(ageUnit.value)&&Number.isInteger(days);
-      // A lower bound avoids inferring a precise calendar age from months or years.
-      const minDays=ageUnit.value==='month'?Math.floor(ageValue)*28
-        :ageUnit.value==='year'?Math.floor(ageValue)*365:Math.floor(days);
-      const minPossiblePma=20+Math.floor(minDays/7);
-      const showPma=hasValidAge&&minPossiblePma<52;
-      const pmaRaw=showPma?pmaInput.value:'';
-      const birthWeeks=showPma?birthWeeksInput.value:'';
-      const birthDays=showPma?birthDaysInput.value:'';
-      const usesBirthAge=birthWeeks!==''||birthDays!=='';
-      let pma=NaN;
-      let pmaError='';
-      if(pmaRaw!==''&&usesBirthAge){
-        pmaError='Chọn một cách nhập PMA. Nếu dùng tuổi thai lúc sinh, hãy để trống ô PMA.';
-      }else if(pmaRaw!==''){
-        pma=Number(pmaRaw);
-        if(!Number.isInteger(pma)||pma<20+Math.floor(days/7)||pma>44+Math.ceil(days/7)){
-          pmaError='Kiểm tra lại PMA. Nhập số tuần tròn phù hợp với tuổi sau sinh.';
-        }
-      }else if(usesBirthAge){
-        const weeks=Number(birthWeeks);
-        const extraDays=Number(birthDays);
-        if(birthWeeks===''||birthDays===''||!Number.isInteger(weeks)||weeks<20||weeks>44||
-          !Number.isInteger(extraDays)||extraDays<0||extraDays>6){
-          pmaError='Nhập đủ tuần thai lúc sinh (20–44 tuần) và số ngày lẻ (0–6).';
-        }else if(!exactPna){
-          pmaError='Nhập tuổi sau sinh chính xác theo ngày hoặc tuần tròn để tính PMA từ tuổi thai lúc sinh.';
-        }else{
-          pma=Math.floor((weeks*7+extraDays+days)/7);
-        }
-      }
-      const hasValidPma=Number.isFinite(pma)&&!pmaError;
-      const isNeonate=days<29||(hasValidPma&&pma<45);
-      const mode=hasValidAge?(isNeonate?'neonate':'child'):null;
-      return {ageValue,months,days,pma,minPossiblePma,hasValidAge,hasValidPma,mode,showPma,exactPna,pmaError};
+      const hasValidPma=Number.isInteger(pma)&&pma>=20&&pma<=44;
+      let mode=null;
+      if(hasValidPma)mode='neonate';
+      else if(hasValidAge)mode=months<1?'neonate':'child';
+      return {ageRaw,pmaRaw,ageValue,months,days,pma,hasValidAge,hasValidPma,mode};
     }
 
     function availableDrugs(context){
@@ -394,17 +258,13 @@
     }
 
     function renderAgeMode(context){
-      pmaWrap.hidden=!context.showPma;
+      pmaWrap.hidden=!(context.mode==='neonate'||context.pmaRaw!=='');
       if(!context.hasValidAge){
         ageMode.textContent='Nhập tuổi để tự xác định bảng liều.';
-      }else if(context.pmaError){
-        ageMode.textContent=context.pmaError;
       }else if(context.mode==='neonate'){
-        ageMode.textContent=!context.hasValidPma?'Bảng Sơ sinh — cần nhập thêm PMA.'
-          :context.pma>=45?'Bảng Sơ sinh hiện chỉ có dữ liệu dưới 45 tuần PMA.'
-          :`Bảng Sơ sinh · PMA ${context.pma} tuần tròn.`;
+        ageMode.textContent=context.hasValidPma?'Đã chọn bảng Sơ sinh (<45 tuần PMA).':'Bảng Sơ sinh — cần nhập thêm PMA.';
       }else{
-        ageMode.textContent='Đã chọn bảng Nhi khoa (từ ngày 29 sau sinh).';
+        ageMode.textContent='Đã chọn bảng Nhi khoa (từ 1 tháng tuổi).';
       }
     }
 
@@ -412,60 +272,9 @@
       const context=ageContext();
       const previous=drugSelect.value;
       const drugs=availableDrugs(context);
-      drugSelect.innerHTML='<option value="">Chọn kháng sinh</option>'+drugs.map((drug)=>`<option value="${esc(drug.id)}">${esc(drug.name)}</option>`).join('');
+      drugSelect.innerHTML=drugs.map((drug)=>`<option value="${esc(drug.id)}">${esc(drug.name)} (${drug.stock.length} thuốc kho)</option>`).join('');
       if(drugs.some((drug)=>drug.id===previous))drugSelect.value=previous;
-      if(previous!==drugSelect.value)resetMic();
-      renderConfirmation();
-      renderMicFields();
       renderAgeMode(context);
-    }
-
-    function resetMic(){
-      astInput.value=micInput.value=exposureInput.value=micInterval.value=currentDaily.value='';
-      micOperator.value='=';
-      mrsaBmd.checked=stableTdm.checked=false;
-    }
-
-    function renderConfirmation(){
-      const selected=data.pediatric.find((item)=>item.id===drugSelect.value);
-      const message=selected?.confirmation||'';
-      if(confirmationLabel.textContent!==message)confirmation.checked=false;
-      confirmationLabel.textContent=message;
-      confirmationWrap.hidden=!message;
-    }
-
-    function renderMicFields(){
-      micDetails.hidden=!micCalculator||!drugSelect.value;
-      if(micDetails.hidden)return;
-      const group=micCalculator.groupForDrug(drugSelect.value);
-      root.querySelector('#stockPedExposureWrap').hidden=group==='other';
-      root.querySelector('#stockPedMicIntervalWrap').hidden=group!=='beta';
-      root.querySelector('#stockPedVancoMic').hidden=group!=='vancomycin';
-      root.querySelector('#stockPedExposureLabel').textContent=group==='beta'?'Thời gian nồng độ tự do vượt MIC đã nhập (giờ)'
-        :group==='peak'?'Cmax theo TDM (mg/L)':'AUC₂₄ theo TDM/mô hình (mg·giờ/L)';
-      root.querySelector('#stockPedMicHint').textContent=group==='beta'?'Dùng thời gian từ mô hình PK đã thẩm định, cùng MIC và chế độ liều đang đối chiếu.'
-        :group==='peak'?'Nhập nồng độ đỉnh đã lấy đúng thời điểm của phác đồ.'
-        :'Nhập MIC đúng thuốc và kết quả phân loại của labo.';
-    }
-
-    function micPanel(assessment){
-      if(!assessment)return '';
-      const sources=[pediatricClinicalSources.bytAntimicrobial,pediatricClinicalSources.eucastAst];
-      if(assessment.group==='vancomycin')sources.push(pediatricClinicalSources.vancoConsensus,pediatricClinicalSources.vancoRch);
-      return `<section class="stock-note-box ${assessment.block?'warning':''}" aria-label="Kết quả MIC và PK/PD">
-        <h3>MIC và PK/PD</h3>
-        ${assessment.metric?`<p><strong>${esc(assessment.metric)} = ${format(assessment.value,2)}${assessment.unit==='%'?'%':assessment.unit?' '+esc(assessment.unit):''}</strong></p>`:''}
-        ${assessment.categoryNotice?`<p>${esc(assessment.categoryNotice)}</p>`:''}
-        <p>${esc(assessment.notice)}</p>
-        ${assessment.estimate?`<p><strong>Ước tính liều duy trì để rà soát theo AUC: ${format(assessment.estimate,1)} mg/24 giờ</strong></p>`:''}
-        ${assessment.adjustmentNotice?`<p>${esc(assessment.adjustmentNotice)}</p>`:''}
-        ${evidenceCards(sources)}
-      </section>`;
-    }
-
-    function clearResult(){
-      result.className='empty-state';
-      result.innerHTML='<div>🧪</div><b>Chưa có kết quả</b><span>Nhập thông tin rồi bấm Tính liều và gợi ý theo nguồn.</span>';
     }
 
     function showError(message){
@@ -480,69 +289,38 @@
       const patientCode=String(patientCodeInput.value||'').trim();
       if(!patientCode)return showError('Hãy nhập mã bệnh nhân trên HIS; không nhập họ tên người bệnh.');
       if(patientCode.length>30)return showError('Mã bệnh nhân tối đa 30 ký tự.');
+      if(!drug)return showError('Không tìm thấy kháng sinh đã chọn.');
       if(!Number.isFinite(weight)||weight<0.2||weight>200)return showError('Cân nặng phải trong khoảng 0,2–200 kg.');
       if(!contextData.hasValidAge)return showError('Hãy nhập tuổi sau sinh từ 0 trở lên.');
       if(contextData.months>216)return showError('Công cụ chỉ áp dụng đến 18 tuổi.');
-      if(contextData.pmaError)return showError(contextData.pmaError);
+      if(contextData.pmaRaw!==''&&!contextData.hasValidPma)return showError('PMA chỉ nhập số tuần nguyên từ 20 đến 44; từ 45 tuần trở lên hãy để trống.');
       let context='';
       if(contextData.mode==='child'){
         context=ageLabel(contextData.ageValue,ageUnit.value);
       }else{
-        if(!contextData.hasValidPma){
-          pmaInput.focus?.();
-          return showError('Bảng Sơ sinh cần PMA. Nhập số tuần PMA tròn hoặc mở “Tính PMA từ tuổi thai lúc sinh”.');
-        }
-        if(contextData.pma>=45)return showError('Bảng Sơ sinh hiện chỉ có dữ liệu dưới 45 tuần PMA. Cần đối chiếu phác đồ của đơn vị cho bệnh nhi này.');
-        if(!contextData.exactPna)return showError('Bảng Sơ sinh cần tuổi sau sinh chính xác theo ngày hoặc tuần tròn.');
+        if(!contextData.hasValidPma)return showError('Trẻ dưới 1 tháng hoặc còn dưới 45 tuần PMA cần nhập PMA để tra bảng liều Sơ sinh.');
         context=`${ageLabel(contextData.ageValue,ageUnit.value)} sau sinh · PMA ${contextData.pma} tuần`;
       }
-      if(!drug)return showError('Chọn kháng sinh trong danh sách phù hợp với tuổi đã nhập.');
-      if(drug.confirmation&&!confirmation.checked){
-        return showError('Liều duy trì theo bảng này áp dụng khi chức năng thận bình thường. Kiểm tra và xác nhận ở ô dưới tên thuốc.');
-      }
-      const micEntered=[astInput,micInput,exposureInput,micInterval,currentDaily].some((field)=>field.value!=='')||
-        micOperator.value!=='='||mrsaBmd.checked||stableTdm.checked;
-      const micAssessment=micCalculator&&micEntered?
-        micCalculator.assess({
-          drugId:drug.id, category:astInput.value, mic:micInput.value, operator:micOperator.value,
-          exposure:exposureInput.value, interval:micInterval.value, currentDaily:currentDaily.value,
-          severeMrsaBmd:mrsaBmd.checked, stableMaintenance:stableTdm.checked,
-          ageMode:contextData.mode, ageMonths:contextData.months, weight
-        }):null;
-      if(micAssessment?.block){
-        result.className='result-card clinical-result-flow stock-pediatric-result';
-        result.innerHTML=micPanel(micAssessment);
-        return;
-      }
-      const matches=eligibleRules(drug,contextData,weight);
-      const awaitingPma=contextData.mode==='child'&&drug.childRules.some((rule)=>
-        childRuleMatches(rule,contextData,weight)&&missingPmaForRule(rule,contextData));
-      if(!matches.length){
-        if(awaitingPma){
-          pmaInput.focus?.();
-          return showError('Nguồn liều của kháng sinh này cần tuổi sau kinh (PMA). Nhập PMA hoặc tính từ tuổi thai lúc sinh.');
-        }
-        if(drug.id==='metronidazole'&&contextData.mode==='neonate'&&contextData.pma===41){
-          return showError('Bảng UCSF không ghi mức duy trì tại PMA đúng 41 tuần. Xem phác đồ Sơ sinh tại đơn vị.');
-        }
-        return showError('Không có quy tắc liều phù hợp với tuổi, PMA và cân nặng đã nhập.');
-      }
+      const matches=eligibleRules(drug,contextData);
+      if(!matches.length)return showError('Không có quy tắc liều phù hợp với tuổi/PMA đã nhập trong nguồn tính liều.');
       const loading=contextData.mode==='neonate'&&drug.neonatalLoadingDoseMgKg?weight*drug.neonatalLoadingDoseMgKg:null;
       const kindLabels={baseline:'Liều nền theo tuổi',route:'Theo đường dùng',conditional:'Lựa chọn đặc biệt'};
       const auditSummaries=[];
       const cards=matches.map(({rule,kind})=>{
-        const amounts=doseAmounts(rule,weight);
+        const rawDose=weight*rule.doseMgKg;
+        const finalDose=rule.maxMg?Math.min(rawDose,rule.maxMg):rawDose;
+        const capped=rule.maxMg&&rawDose>rule.maxMg;
         const clinical=clinicalProfile(drug,rule,contextData.mode);
         const note=[rule.note,kind==='conditional'?'Chỉ áp dụng khi bệnh cảnh đã được xác định và phù hợp với hướng dẫn điều trị của đơn vị.':''].filter(Boolean).join(' ');
-        auditSummaries.push(`${ruleLabel(drug,rule,contextData.mode)}: ${amounts.dose} · ${amounts.frequency}`);
+        auditSummaries.push(`${ruleLabel(drug,rule,contextData.mode)}: ${format(finalDose,1)} mg mỗi ${rule.intervalHours} giờ`);
         return `<article class="stock-regimen-card ${kind}">
           <div class="stock-regimen-top"><span class="stock-regimen-tag">${esc(kindLabels[kind])}</span><h3>${esc(ruleLabel(drug,rule,contextData.mode))}</h3></div>
-          <div class="stock-regimen-main"><div><span>Liều mỗi lần</span><strong>${esc(amounts.dose)}</strong></div><b>${esc(amounts.frequency)}</b></div>
-          <div class="stock-regimen-meta"><span>${esc(amounts.basis)}</span><span>${esc(rule.route||'Theo nguồn/nhãn')}</span>${amounts.daily?`<span>${esc(amounts.daily)}</span>`:''}${amounts.maximum?`<span>Tối đa ${esc(amounts.maximum)}</span>`:''}</div>
-          ${amounts.capped?`<p class="stock-regimen-warning">Đã giới hạn liều tính từ ${esc(amounts.raw)} theo mức tối đa của nguồn.</p>`:''}
+          <div class="stock-regimen-main"><div><span>Liều mỗi lần</span><strong>${format(finalDose,1)} mg</strong></div><b>Mỗi ${rule.intervalHours} giờ</b></div>
+          <div class="stock-regimen-meta"><span>${format(rule.doseMgKg,1)} mg/kg/lần</span><span>${esc(rule.route||'Theo nguồn/nhãn')}</span>${rule.maxMg?`<span>Tối đa ${format(rule.maxMg,0)} mg/lần</span>`:''}</div>
+          ${capped?`<p class="stock-regimen-warning">Đã giới hạn từ ${format(rawDose,1)} mg xuống liều tối đa của nguồn.</p>`:''}
           ${note?`<p>${esc(note)}</p>`:''}
           <div class="stock-clinical-fit"><p><b>Bệnh cảnh áp dụng:</b> ${esc(clinical.indication)}</p><p><b>Chỉ chuyển sang mức này khi:</b> ${esc(clinical.criteria)}</p></div>
-          ${evidenceCards([...(rule.sources||[]),...clinical.sources])}
+          ${evidenceCards(clinical.sources)}
         </article>`;
       }).join('');
       const productSources=verifiedProductSources(drug);
@@ -554,16 +332,14 @@
         <div class="stock-result-panel">
           <div class="stock-result-heading"><div><h2>${esc(drug.name)}</h2><p>${esc(drug.basis)} · ${esc(context)} · ${format(weight,2)} kg</p></div><span>Đã tự lọc</span></div>
           <div class="stock-auto-summary">${esc(autoSummary)}</div>
-          ${micPanel(micAssessment)}
-          ${awaitingPma?`<div class="stock-note-box warning">Nhập thêm PMA để xem các mức liều phụ thuộc tuổi sau kinh.</div>`:''}
           <div class="stock-regimen-list">${cards}</div>
           ${loading!=null?`<div class="stock-note-box"><strong>Liều nạp:</strong> ${format(loading,1)} mg một lần; ${esc(drug.neonatalNote||'')}</div>`:''}
           ${drug.contraindicationNote?`<div class="stock-note-box warning"><strong>Cảnh báo/giới hạn sử dụng:</strong> ${esc(drug.contraindicationNote)}</div>`:''}
           ${contextData.mode==='neonate'&&drug.neonatalNote&&loading==null?`<div class="stock-note-box"><strong>Lưu ý Sơ sinh:</strong> ${esc(drug.neonatalNote)}</div>`:''}
           <div class="stock-note-box warning"><strong>Không tự suy ra bệnh cảnh:</strong> tuổi và cân nặng không xác định được viêm màng não, nhiễm khuẩn nặng, liều cao hay mục tiêu hiệp đồng. Chỉ dùng lựa chọn đặc biệt khi chẩn đoán và quy trình điều trị phù hợp.</div>
-          <div><h3>Chế phẩm trong danh mục kho để đối chiếu</h3>${stockList(drug.stock)}</div>
+          <div><h3>Thuốc tương ứng đang có trong kho</h3>${stockList(drug.stock)}</div>
           ${productSources.length?`<div><h3>Nguồn đúng chế phẩm có nội dung đọc trực tiếp</h3>${evidenceCards(productSources.map((source)=>({...source,type:productSourceType(source),scope:source.scope||'Đối chiếu đúng chế phẩm và số đăng ký.'})))}</div>`:''}
-          <div><h3>Nguồn tính liều và giới hạn sử dụng</h3>${evidenceCards(drug.sources)}</div>
+          <div><h3>Nguồn tính liều trực tiếp</h3>${evidenceCards(drug.sources.map((source)=>({...source,type:'Nguồn tính liều',scope:'Nguồn của con số mg/kg/lần, khoảng cách liều và liều tối đa hiển thị.'})))}</div>
           <p class="stock-audit-line">Chưa hiệu chỉnh theo suy thận, lọc máu, béo phì, bỏng, ECMO hoặc nồng độ thuốc. Vancomycin/aminoglycoside bắt buộc TDM theo quy trình đơn vị.</p>
         </div>`;
       logPediatricLookup({patientCode,drugName:drug.name,context:`${context} · ${format(weight,2)} kg`,summary:auditSummaries.join(' | ').slice(0,1500)});
@@ -572,9 +348,8 @@
 
     function resetCase(){
       patientCodeInput.value='';weightInput.value='';ageInput.value='';ageUnit.value='month';pmaInput.value='';
-      birthWeeksInput.value='';birthDaysInput.value='';drugSelect.value='';
-      confirmation.checked=false;
-      resetMic();micDetails.open=false;clearResult();
+      result.className='empty-state';
+      result.innerHTML='<div>🧪</div><b>Chưa có kết quả</b><span>Nhập mã HIS, tuổi, cân nặng và chọn kháng sinh để bắt đầu.</span>';
       renderDrugs();patientCodeInput.focus&&patientCodeInput.focus();
     }
 
@@ -641,21 +416,12 @@
       refreshPediatricHistory();
     }
 
-    function refreshAge(){
-      renderDrugs();
-      clearResult();
-    }
-    ageInput.addEventListener('input',refreshAge);
-    ageUnit.addEventListener('change',refreshAge);
-    [pmaInput,birthWeeksInput,birthDaysInput].forEach((input)=>input.addEventListener('input',refreshAge));
-    patientCodeInput.addEventListener('input',()=>{confirmation.checked=false;clearResult();});
-    weightInput.addEventListener('input',clearResult);
-    confirmation.addEventListener('change',clearResult);
-    drugSelect.addEventListener('change',()=>{resetMic();renderConfirmation();renderMicFields();clearResult();});
-    micFields.forEach((input)=>input.addEventListener('input',clearResult));
+    ageInput.addEventListener('input',renderDrugs);
+    ageUnit.addEventListener('change',renderDrugs);
+    pmaInput.addEventListener('input',renderDrugs);
     root.querySelector('#stockPedCalculate').addEventListener('click',calculate);
     root.querySelector('#stockPedReset').addEventListener('click',resetCase);
-    [patientCodeInput,weightInput,ageInput,pmaInput,birthWeeksInput,birthDaysInput].forEach((input)=>input.addEventListener('keydown',(event)=>{if(event.key==='Enter')calculate();}));
+    [patientCodeInput,weightInput,ageInput,pmaInput].forEach((input)=>input.addEventListener('keydown',(event)=>{if(event.key==='Enter')calculate();}));
     if(typeof window.addEventListener==='function')window.addEventListener('vpmed-auth-ready',(event)=>bindPediatricAudit(event.detail));
     if(window.VPMED_AUTH)bindPediatricAudit(window.VPMED_AUTH);
     renderDrugs();

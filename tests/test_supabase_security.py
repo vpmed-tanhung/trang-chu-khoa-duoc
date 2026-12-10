@@ -4,11 +4,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_auth_uses_server_validated_user_before_profile_authorization():
-    source = (ROOT / "assets" / "vpmed-access.js").read_text(encoding="utf-8")
-    assert "client.auth.getUser()" in source
-    assert "client.auth.getSession()" not in source
-    assert ".from('profiles')" in source
+def test_frontend_no_longer_ships_client_auth_gate():
+    assert not (ROOT / "assets" / "vpmed-access.js").exists()
+    assert not (ROOT / "assets" / "vpmed-auth-page.js").exists()
+    index = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert "vpmed-access.js" not in index.lower()
 
 
 def test_sql_functions_do_not_use_mutable_public_search_path():

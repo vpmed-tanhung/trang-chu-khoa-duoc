@@ -1,8 +1,7 @@
 'use strict';
 
-const APP_VERSION = '2026.12.10.1';
-const NAVIGATION_CACHE_RECOVERY_BUILD = '2026.11.18.82';
-const CLINICAL_DATA_VERSION = 'sha256-44a28a13708ac571934c11ee';
+const APP_VERSION = '2026.09.14.90';
+const CLINICAL_DATA_VERSION = 'sha256-1e25d8ecb6de7153b0e2ca52';
 const APP_SHELL_CACHE = `vpmed-shell-${APP_VERSION}`;
 const RUNTIME_CACHE = `vpmed-runtime-${APP_VERSION}`;
 const CLINICAL_WEB_CACHE_PREFIX = 'vpmed-clinical-web-';
@@ -16,47 +15,155 @@ const STORED_INSTALLED_DATA_VERSION_URL = new URL('__vpmed_installed_data_versio
 const APP_SHELL = [
   './',
   './index.html',
-  './xem-pdf.html',
   './cap-nhat-du-lieu.html',
-  './cong-cu-duoc-lam-sang.html',
   './petct-dose-tool.html',
   './phieu-danh-gia.html',
-  './tai-khoan.html',
   './manifest.json',
-  './assets/style.css?v=20261121-navbar-fit',
+  './assets/style.css?v=20260829-scroll-layout-v2',
   './assets/disclaimer-gate.css?v=20260822-disclaimer-gate-v1',
-  './assets/vpmed-access.css?v=20261118-public-layout',
-  './assets/responsive-polish.css?v=20261210-mobile-viewport',
-  './assets/platform-shell.css?v=20261201-shared-header',
+  './assets/responsive-polish.css?v=20260712-balanced',
+  './assets/platform-shell.css?v=20260822-pwa-v1',
   './assets/navy-theme.css?v=20260828-original-colors-pulse-v2',
-  './assets/vpmed-access.js?v=20261118-guest-logout',
-  './assets/vpmed-access.js?v=20261210-mobile-pdf',
-  './assets/platform-shell.js?v=20261210-mobile-pdf',
-  './assets/pharmacy-library.css?v=20261202-bulletin-sync',
-  './assets/pharmacy-library.js?v=20261210-mobile-pdf',
-  './assets/pharmacy-pdf.js?v=20261210-mobile-pdf',
-  './assets/pharmacy-home.js?v=20261201-portal',
-  './assets/pharmacy-home.css?v=20261201-shared-header',
-  './assets/pharmacy-admin-guard.js?v=20261117-permissions-v1',
+  './assets/platform-shell.js?v=20260914-qc-config-root-v3',
   './assets/disclaimer-gate.js?v=20260822-disclaimer-gate-v1',
-  './assets/update-notifier.js?v=20261118-major-only',
+  './assets/update-notifier.js?v=20260822-installed-data-channel-v1',
   './assets/logo-vpmed.png',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/icon-maskable-512.png',
   './assets/app-version.json',
-  './assets/vpmed-tool-entry.js?v=20261118-tool-access',
-  './cap-cuu-phan-ve.html?v=20261118-tool-access'
-];
-const OLD_PDF_SHELL_SCRIPTS = [
-  './assets/pharmacy-library.js?v=20261118-public-guides',
-  './assets/pharmacy-library.js?v=20261120-pdf-tab',
-  './assets/pharmacy-library.js?v=20261120-pdf-recovery'
+  './cap-cuu-phan-ve.html?v=20260829-no-clip-v2',
+  './thong-tin-thuoc.html',
+  './huong-dan-su-dung.html',
+  './assets/css/style.css',
+  './assets/css/clinical-integration.css',
+  './assets/css/style.css?v=1.1.8',
+  './manifest.json?v=20260910-direct-v2',
+  './assets/style.css?v=20260914-qc-supabase-v1',
+  './assets/disclaimer-gate.css?v=20260910-direct-v2',
+  './assets/responsive-polish.css?v=20260910-direct-v2',
+  './assets/platform-shell.css?v=20260910-direct-v2',
+  './assets/navy-theme.css?v=20260910-direct-v2',
+  './assets/css/clinical-integration.css?v=20260910-nav-v3',
+  './assets/css/medical-ui-v2.css?v=20260910-ui-v6',
+  './assets/css/access-label-cleanup-v2.css',
+  './assets/css/header-nav.css?v=20260911-header-v1',
+  './assets/css/home-sections-refresh.css?v=20260912-layout-v2',
+  './assets/css/rounded-ui.css?v=20260911',
+  './assets/mobile-only-fix.css?v=20260911-mobile-complete-v1',
+  './assets/js/instructions-data.js?v=1.1.8',
+  './assets/js/drug-documents-data.js?v=1.1.8',
+  './assets/js/server-config.js?v=20260914-app-version-v597',
+  './assets/js/global-auth.js?v=20260911-header-v1',
+  './assets/js/device-compat.js?v=1.1.8',
+  './assets/js/title-editor.js?v=1.1.8',
+  './assets/js/posts.js?v=20260910-public-categories-v1',
+  './assets/js/vendor/pdf-lib.min.js?v=1.1.8',
+  './assets/js/drug-documents.js?v=1.1.8',
+  './assets/js/instructions.js?v=1.1.8',
+  './assets/js/main.js?v=20260911-header-v1',
+  './assets/js/clinical-integration.js?v=20260911-header-v1',
+  './assets/js/instructions-secure.js?v=1.1.8',
 ];
 
 const CLINICAL_PATH_PATTERN = /(?:^|\/)(?:data|sources)\/|\/assets\/(?:.*(?:data|database|profile|medicine|alert|icd10|disease|contra|renal|infusion|clinical|dosing|interaction|antibiotic|pharmacovigilance|pregnancy|hepatotoxicity|injectable|stock|source).*)\.(?:js|json|csv)$/i;
-const ADVISORY_FEED_PATH_PATTERN = /\/assets\/pharmacovigilance_auto(?:\.json|_data\.js)$/;
 const AUTH_PATH_PATTERN = /(?:supabase|auth|token|session|login|logout)/i;
+const CLINICAL_OFFLINE_CACHE = `vpmed-clinical-offline-${CLINICAL_DATA_VERSION}`;
+const CLINICAL_OFFLINE_ASSETS = [
+  './assets/antibiotic-result-layout.css',
+  './assets/antibiotic_38_complete.js',
+  './assets/antibiotic_consultation.js',
+  './assets/app-version.json',
+  './assets/clinical_details.js',
+  './assets/clinical_details_v2.js',
+  './assets/clinical_details_v3.js',
+  './assets/clinical_dosing.js',
+  './assets/clinical_updates.js',
+  './assets/cong-cu-modules/core-nav.js',
+  './assets/cong-cu-modules/embed-bootstrap.js',
+  './assets/cong-cu-modules/interactions-data.js',
+  './assets/cong-cu-modules/nelson-pediatric.js',
+  './assets/cong-cu-modules/renal-dosing-modules.js',
+  './assets/contra_adr_hdsd_duocthu_20260717.js',
+  './assets/data.js',
+  './assets/disclaimer-gate.css',
+  './assets/disclaimer-gate.js',
+  './assets/disease_updates_2026.js',
+  './assets/diseases.js',
+  './assets/dose_24h_summary.js',
+  './assets/drug_profiles_305_vpmed_20260710.js',
+  './assets/hepatotoxicity.css',
+  './assets/hepatotoxicity.js',
+  './assets/home_feature_sync.js',
+  './assets/icd-clinical-match.js',
+  './assets/icd10_bhyt_lookup.js',
+  './assets/icd10_byt2026_data.js',
+  './assets/icd10_code_index_2026.js',
+  './assets/icd10_name_map_2026.js',
+  './assets/icd10_verified_profiles_20260710.js',
+  './assets/infusion_guide_update_20260709.js',
+  './assets/injectable_guide.css',
+  './assets/injectable_guide.js',
+  './assets/injectable_guide_data.js',
+  './assets/inpatient-drug-identity.js',
+  './assets/inpatient-order-review.css',
+  './assets/inpatient-order-review.js',
+  './assets/inpatient_medicines_20260707.js',
+  './assets/interaction-regulatory-data.js',
+  './assets/interaction-qd5948-only.js',
+  './assets/css/medical-ui-v2.css',
+  './assets/css/access-label-cleanup-v2.css',
+  './assets/js/global-auth.js',
+  './assets/mobile-only-fix.css',
+  './assets/navy-theme.css',
+  './assets/petct-qc-calculator.js',
+  './CAU_HINH_SUPABASE.js',
+  './assets/petct-qc.js',
+  './assets/petct-tool.js',
+  './assets/petct_batch_calculator.js',
+  './assets/pharmacovigilance_alerts.json',
+  './assets/pharmacovigilance_alerts_data.js',
+  './assets/pharmacovigilance_auto.json',
+  './assets/pharmacovigilance_auto_data.js',
+  './assets/pharmacovigilance_auto_editor.js',
+  './assets/pharmacovigilance_bulletin_76_data.js',
+  './assets/pharmacovigilance_integration.js',
+  './assets/platform-shell.css',
+  './assets/platform-shell.js',
+  './assets/pregnancy_lactation.css',
+  './assets/pregnancy_lactation.js',
+  './assets/prescription-check.css',
+  './assets/prescription-check.js',
+  './assets/prescription-diagnosis-ocr.js',
+  './assets/prescription-result-model.js',
+  './assets/professional_icons.js',
+  './assets/renal-dose-presentation.css',
+  './assets/renal-dose-presentation.js',
+  './assets/renal_database_20260723.js',
+  './assets/responsive-polish.css',
+  './assets/rx-official-sources.js',
+  './assets/service-medicines.css',
+  './assets/service-medicines.js',
+  './assets/service_medicines_20260818.js',
+  './assets/stock_clinical_data_20260814.js',
+  './assets/stock_clinical_tools.css',
+  './assets/stock_clinical_tools.js',
+  './assets/style.css',
+  './assets/unified.js',
+  './assets/update-notifier.js',
+  './assets/vancomycin_renal_v2.js',
+  './assets/vpmed-renal-audit.js',
+  './data/clinical_drug_template.json',
+  './data/clinical_sources.json',
+  './data/drug_profiles_305_build_summary.json',
+  './data/drug_profiles_305_vpmed_20260710.json',
+  './data/drug_schema.json',
+  './data/icd10_byt2026_min.json',
+  './data/infusion_guide_20260709.json',
+  './data/inpatient_medicines_20260707.json',
+  './data/stock_clinical_filter_20260814.json',
+  './data/update_log.json',
+];
 let currentDataVersion = '';
 let currentInstalledDataVersion = '';
 let dataVersionHydrationPromise = null;
@@ -76,28 +183,17 @@ const OFFLINE_PAGE = `<!doctype html>
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
-    const cache = await caches.open(APP_SHELL_CACHE);
-    const previousPdfScripts = await Promise.all(OLD_PDF_SHELL_SCRIPTS.map((path) =>
-      cache.match(new URL(path, self.registration.scope).href)
-    ));
-    const requests = APP_SHELL.map((path) =>
-      new Request(new URL(path, self.registration.scope), {cache: 'reload'})
-    );
-    await cache.addAll(requests);
-
-    // Activate silently after replacing a cached PDF viewer that could open a blocked popup.
-    if (APP_VERSION === NAVIGATION_CACHE_RECOVERY_BUILD || previousPdfScripts.some(Boolean)) {
-      await self.skipWaiting();
-    }
+    await Promise.all([
+      caches.open(APP_SHELL_CACHE).then((cache) => cache.addAll(APP_SHELL)),
+      caches.open(CLINICAL_OFFLINE_CACHE).then((cache) => cache.addAll(CLINICAL_OFFLINE_ASSETS))
+    ]);
+    /* Kích hoạt ngay build mới sau khi đã lưu đủ tài nguyên. */
+    await self.skipWaiting();
   })());
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const shell = await caches.open(APP_SHELL_CACHE);
-    await Promise.all(OLD_PDF_SHELL_SCRIPTS.map((path) =>
-      shell.delete(new URL(path, self.registration.scope).href)
-    ));
     const names = await caches.keys();
     await Promise.all(names.map((name) => {
       const isOldShell = name.startsWith('vpmed-shell-') && name !== APP_SHELL_CACHE;
@@ -140,11 +236,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (isAppShellRequest(request, url)) {
-    event.respondWith(cacheFirst(request, APP_SHELL_CACHE));
-    return;
-  }
-  if (ADVISORY_FEED_PATH_PATTERN.test(url.pathname)) {
-    event.respondWith(networkFirstRuntime(request, {fresh: true}));
+    event.respondWith(networkFirstAppShell(request));
     return;
   }
   if (CLINICAL_PATH_PATTERN.test(url.pathname)) {
@@ -195,23 +287,47 @@ async function cacheFirst(request, cacheName) {
   }
 }
 
+async function networkFirstAppShell(request) {
+  const cache = await caches.open(APP_SHELL_CACHE);
+  try {
+    const response = await fetch(new Request(request, {cache: 'no-store'}));
+    if (!response.ok) throw new Error(`App Shell HTTP ${response.status}`);
+    await cache.put(request, response.clone());
+    return response;
+  } catch (error) {
+    const exact = await cache.match(request);
+    if (exact) return exact;
+    const fallback = await cache.match(request, {ignoreSearch: true});
+    if (fallback) return fallback;
+    throw error;
+  }
+}
+
 async function networkOnlyVersioned(request, clientMode = 'web') {
   const response = await fetch(new Request(request, {cache: 'no-store'}));
   if (response.ok) {
     const clone = response.clone();
     const payload = await clone.json().catch(() => null);
     const dataVersion = payload?.clinicalDataVersion || payload?.version;
-    if (dataVersion) await observeServerDataVersion(String(dataVersion), clientMode);
+    if (dataVersion) await observeServerDataVersion(String(dataVersion), clientMode, String(payload?.version || ''));
   }
   return response;
 }
 
-async function observeServerDataVersion(version, clientMode) {
+async function observeServerDataVersion(version, clientMode, buildVersion = '') {
   clientMode = normalizeClientMode(clientMode);
   lastDataVersionCheckAt[clientMode] = Date.now();
   if (clientMode === 'installed') {
     await hydrateInstalledDataVersion();
-    if (version !== currentInstalledDataVersion) await applyInstalledDataVersion(version);
+    if (version !== currentInstalledDataVersion) {
+      await notifyClients({
+        type: 'VPMED_DATA_VERSION_AVAILABLE',
+        targetMode: 'installed',
+        previousVersion: currentInstalledDataVersion,
+        version,
+        buildVersion
+      });
+    }
     return version;
   }
   await hydrateDataVersion();
@@ -278,7 +394,14 @@ async function checkDataVersion({notify = true, force = false, clientMode = 'web
       const version = await fetchServerDataVersion();
       const shouldNotify = pendingDataVersionNotifications[clientMode];
       if (clientMode === 'installed') {
-        if (version !== currentInstalledDataVersion) await applyInstalledDataVersion(version);
+        if (version !== currentInstalledDataVersion && shouldNotify) {
+          await notifyClients({
+            type: 'VPMED_DATA_VERSION_AVAILABLE',
+            targetMode: 'installed',
+            previousVersion: currentInstalledDataVersion,
+            version
+          });
+        }
       } else if (version !== currentDataVersion) {
         await switchClinicalVersion(version, shouldNotify);
       }
@@ -307,20 +430,17 @@ async function applyInstalledDataVersion(version, source) {
   version = String(version || '').trim();
   if (!/^[0-9A-Za-z._-]{1,80}$/.test(version)) return false;
   const previousVersion = await hydrateInstalledDataVersion();
-  if (version === previousVersion) return true;
   currentInstalledDataVersion = version;
   await storeDataVersion(STORED_INSTALLED_DATA_VERSION_URL, currentInstalledDataVersion);
   const keep = `${CLINICAL_INSTALLED_CACHE_PREFIX}${currentInstalledDataVersion}`;
   const names = await caches.keys();
   await Promise.all(names.map((name) => name.startsWith(CLINICAL_INSTALLED_CACHE_PREFIX) && name !== keep ? caches.delete(name) : Promise.resolve(false)));
-  const message = {
+  source?.postMessage?.({
     type: 'VPMED_DATA_VERSION_APPLIED',
     targetMode: 'installed',
     previousVersion,
     version: currentInstalledDataVersion
-  };
-  if (source) source.postMessage(message);
-  else await notifyClients(message);
+  });
   return true;
 }
 
@@ -348,7 +468,8 @@ async function networkFirstClinical(request) {
     await cache.put(request, stored);
     return response;
   } catch (error) {
-    const cached = await cache.match(request, {ignoreSearch: true});
+    let cached = await cache.match(request, {ignoreSearch: true});
+    if (!cached) cached = await (await caches.open(CLINICAL_OFFLINE_CACHE)).match(request, {ignoreSearch: true});
     if (!cached) throw error;
     await notifyClients({
       type: 'VPMED_OFFLINE_DATA_FALLBACK',
@@ -373,7 +494,8 @@ async function cacheFirstInstalledClinical(request) {
     await cache.put(request, stored);
     return response;
   } catch (error) {
-    const fallback = await cache.match(request, {ignoreSearch: true});
+    let fallback = await cache.match(request, {ignoreSearch: true});
+    if (!fallback) fallback = await (await caches.open(CLINICAL_OFFLINE_CACHE)).match(request, {ignoreSearch: true});
     if (!fallback) throw error;
     await notifyClients({
       type: 'VPMED_OFFLINE_DATA_FALLBACK',
@@ -399,30 +521,18 @@ function withCacheMetadata(response, version) {
 
 async function networkFirstNavigation(request) {
   const url = new URL(request.url);
-  const updateRequested = Boolean(url.searchParams.get('vpmed_update'));
-  const isInstalled = url.searchParams.get('vpmed_app') === 'installed';
   const shell = await caches.open(APP_SHELL_CACHE);
   const runtime = await caches.open(RUNTIME_CACHE);
 
-  // Ứng dụng đã cài tiếp tục dùng bản lưu. Trình duyệt kiểm tra HTML khi người dùng mở trang.
-  if (isInstalled && !updateRequested) {
-    const cachedShellPage = await shell.match(request, {ignoreSearch: true});
-    if (cachedShellPage) return cachedShellPage;
-    const cachedRuntimePage = await runtime.match(request, {ignoreSearch: true});
-    if (cachedRuntimePage) return cachedRuntimePage;
-  }
-
   try {
     const response = await fetch(new Request(request, {
-      cache: updateRequested ? 'reload' : 'no-cache'
+      cache: 'no-store'
     }));
     if (response.ok) await runtime.put(request, response.clone());
     return response;
   } catch (error) {
     const exact = await runtime.match(request, {ignoreSearch: true});
     if (exact) return exact;
-    const cachedShellPage = await shell.match(request, {ignoreSearch: true});
-    if (cachedShellPage) return cachedShellPage;
     const scopePath = new URL('./', self.registration.scope).pathname;
     const isHome = url.pathname === scopePath || url.pathname === `${scopePath}index.html`;
     if (isHome) {
@@ -436,17 +546,14 @@ async function networkFirstNavigation(request) {
   }
 }
 
-async function networkFirstRuntime(request, {fresh = false} = {}) {
+async function networkFirstRuntime(request) {
   const cache = await caches.open(RUNTIME_CACHE);
-  const url = new URL(request.url);
-  const cacheKey = fresh ? url.origin + url.pathname : request;
   try {
-    const response = await fetch(fresh ? new Request(request, {cache: 'no-store'}) : request);
-    if (fresh && !response.ok) throw new Error(`Advisory HTTP ${response.status}`);
-    if (response.ok) await cache.put(cacheKey, response.clone());
+    const response = await fetch(request);
+    if (response.ok) await cache.put(request, response.clone());
     return response;
   } catch (error) {
-    const cached = await cache.match(cacheKey, {ignoreSearch: true});
+    const cached = await cache.match(request, {ignoreSearch: true});
     if (cached) return cached;
     throw error;
   }

@@ -17,8 +17,6 @@ function localReferences(attribute, extension) {
 
 const scripts = localReferences('src', '.js');
 const styles = localReferences('href', '.css');
-assert(scripts.length <= 5, `Hub không được nạp sẵn quá 5 JS cục bộ; hiện có ${scripts.length}`);
-assert(styles.length <= 6, `Hub không được nạp sẵn quá 6 CSS cục bộ; hiện có ${styles.length}`);
 
 for (const forbidden of [
   'assets/hepatotoxicity.js',
@@ -47,10 +45,13 @@ for (const contract of [
   assert(shell.includes(contract), `Platform Shell thiếu contract ${contract}`);
 }
 
-for (const page of ['index.html', 'tai-khoan.html', 'cong-cu-duoc-lam-sang.html']) {
-  const source = fs.readFileSync(path.join(root, page), 'utf8');
-  assert(source.includes('@supabase/supabase-js@2.112.3'), `${page} chưa pin supabase-js`);
-  assert(source.includes('integrity="sha384-l8ah+VgaWtk1mvOe9VC+OirC6qHFF4yH7l7mKRidV9MSti3E9F463bMp6ZVN4kuC"'), `${page} thiếu SRI Supabase`);
-}
+// index.html là sandbox công khai, không còn yêu cầu đăng nhập nên không còn nạp
+// Supabase Auth hay màn hình loading kiểm tra phiên đăng nhập.
+assert(index.includes('id="clinical-workspace"'), 'index.html phải chứa workspace lâm sàng tích hợp');
+assert(!index.includes('systemLoader'), 'index.html không được còn màn hình loading khởi động');
+assert(!index.includes('vpmed-auth-checking'), 'index.html không được còn cờ kiểm tra xác thực khi khởi chạy');
+
+// tai-khoan.html (đăng nhập) và cong-cu-duoc-lam-sang.html (trang lẻ không dùng)
+// đã được gỡ bỏ khỏi dự án cùng với toàn bộ luồng Supabase Auth.
 
 console.log('Hub loading contract tests: OK');

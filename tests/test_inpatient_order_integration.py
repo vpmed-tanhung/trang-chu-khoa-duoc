@@ -8,22 +8,22 @@ def test_inpatient_order_feature_is_wired_without_regressing_rx_review():
     shell = (ROOT / 'assets' / 'platform-shell.js').read_text(encoding='utf-8')
     unified = (ROOT / 'assets' / 'unified.js').read_text(encoding='utf-8')
 
-    assert 'assets/inpatient-order-review.css?v=20260829-ai-availability-v1' in shell
+    assert 'assets/inpatient-order-review.css?v=20260910-unified-review-v1' in shell
     inpatient_bundle = shell.split("'inpatient-order': {", 1)[1].split("'petct-dose':", 1)[0]
     shared_layout_css = 'assets/prescription-check.css?v=20260821-rx-actions-v9'
-    module_css = 'assets/inpatient-order-review.css?v=20260829-ai-availability-v1'
+    module_css = 'assets/inpatient-order-review.css?v=20260910-unified-review-v1'
     assert shared_layout_css in inpatient_bundle
     assert inpatient_bundle.index(shared_layout_css) < inpatient_bundle.index(module_css)
     assert 'data-open="inpatient-order"' in html
     assert 'id="view-inpatient-order"' in html
-    assert 'assets/inpatient-order-review.js?v=20261118-stock-ids' in shell
+    assert 'assets/inpatient-order-review.js?v=20260910-unified-review-v1' in shell
     assert "'inpatient-order'" in unified
 
     # Các sửa mới nhất của module rà soát đơn BHYT phải được giữ nguyên khi merge.
     assert 'phân biệt thiếu mã bệnh với mã bệnh chưa thật sự phù hợp' in html
     assert 'HDSD/SPC Cục QLD · Dược thư QGVN III · Phác đồ/Hướng dẫn BYT' in html
     assert 'TT20/2022 · TT37/2024 · TT01/2025 · NĐ188/2025' in html
-    assert 'assets/prescription-check.js?v=20261118-stock-ids' in shell
+    assert 'assets/prescription-check.js?v=20260910-unified-review-v1' in shell
 
 
 def test_inpatient_order_artifacts_are_present():
@@ -53,10 +53,10 @@ def test_inpatient_order_web_app_endpoint_is_configured():
 def test_bundled_apps_script_uses_gemini_free_vision_with_fallback():
     gs = (ROOT / 'apps-script' / 'inpatient-order-review.gs').read_text(encoding='utf-8')
     for model in (
+        'gemini-3.8-flash',
         'gemini-3.6-flash',
         'gemini-3.5-flash-lite',
         'gemini-3.1-flash-lite',
-        'gemini-2.5-flash',
     ):
         assert model in gs
     assert 'https://generativelanguage.googleapis.com/v1beta/models/' in gs
@@ -75,7 +75,7 @@ def test_inpatient_ai_error_is_compact_and_does_not_auto_retry():
     assert 'hệ thống không tự gửi lại để tránh tốn lượt API' in js
     assert 'if (analysisSucceeded && state.autoAnalyzePending && canAutoAnalyze())' in js
     assert 'io-error-state' in js
-    assert '.io-error-state p,.io-error-state small' in css
+    assert '#clinical-workspace .io-error-state p,#clinical-workspace .io-error-state small' in css
     assert 'overflow-wrap:anywhere' in css
 
 
@@ -85,9 +85,9 @@ def test_inpatient_ai_identity_is_catalog_grounded_and_not_hardcoded():
     client = (ROOT / 'assets' / 'inpatient-order-review.js').read_text(encoding='utf-8')
     gs = (ROOT / 'apps-script' / 'inpatient-order-review.gs').read_text(encoding='utf-8')
 
-    catalog_asset = 'assets/inpatient_medicines_20260707.js?v=20261118-stock-ids'
-    identity_asset = 'assets/inpatient-drug-identity.js?v=20261118-stock-ids'
-    review_asset = 'assets/inpatient-order-review.js?v=20261118-stock-ids'
+    catalog_asset = 'assets/inpatient_medicines_20260707.js?v=20260828-ai-identity-v1'
+    identity_asset = 'assets/inpatient-drug-identity.js?v=20260828-brand-preserve-v3'
+    review_asset = 'assets/inpatient-order-review.js?v=20260910-unified-review-v1'
     inpatient_bundle = shell.split("'inpatient-order': {", 1)[1].split("'petct-dose':", 1)[0]
     assert inpatient_bundle.index(catalog_asset) < inpatient_bundle.index(identity_asset) < inpatient_bundle.index(review_asset)
     assert 'VPMED_INPATIENT_MEDICINES_20260707' in identity
@@ -126,11 +126,11 @@ def test_bhyt_ocr_text_has_optional_ai_review_without_uploading_images():
     gs = (ROOT / 'apps-script' / 'inpatient-order-review.gs').read_text(encoding='utf-8')
 
     assert 'deidentifyOcrText' in js
-    assert "action:'analyzeBhytPrescriptionText'" in js
+    assert "action:'review_bhyt'" in js
     assert 'ocrText:text' in js
     assert 'images:' not in js
     assert 'handleAnalyzeBhytPrescriptionText' in gs
-    assert "payload.action === 'analyzeBhytPrescriptionText'" in gs
+    assert "action === 'review_bhyt'" in gs
     assert 'callGeminiText(BHYT_TEXT_PROMPT, text)' in gs
     assert 'requestGemini(instructions' in gs
 
@@ -201,15 +201,11 @@ def test_inpatient_order_has_deterministic_renal_safety_layer():
     assert 'liều nạp' in gs
 
 
-def test_homepage_has_no_splash_screen_and_keeps_auth_gate():
+def test_home_no_longer_gates_on_splash_or_auth_checking():
     html = (ROOT / 'index.html').read_text(encoding='utf-8')
-    access = (ROOT / 'assets' / 'vpmed-access.js').read_text(encoding='utf-8')
-    assert 'systemLoader' not in html
-    assert 'system-loader' not in html
-    assert 'system-loading' not in html
-    assert '<html lang="vi" class="vpmed-auth-checking">' in html
-    assert 'assets/vpmed-access.js' in html
-    assert "classList.remove('vpmed-auth-checking')" in access
+    assert 'id="systemLoader"' not in html
+    assert "vpmed-auth-checking" not in html
+    assert not (ROOT / 'assets' / 'system-loader.js').exists()
 
 
 def test_inpatient_order_restores_automatic_pipeline_and_parser_fallback():

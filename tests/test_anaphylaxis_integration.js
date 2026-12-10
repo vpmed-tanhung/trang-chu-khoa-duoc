@@ -11,7 +11,7 @@ const shell = fs.readFileSync(path.join(root, 'assets', 'platform-shell.js'), 'u
 const moduleHtml = fs.readFileSync(path.join(root, 'cap-cuu-phan-ve.html'), 'utf8');
 const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 
-assert(index.includes('class="nav-emergency" data-view="cap-cuu-phan-ve"'),
+assert(index.includes('href="#clinical-cap-cuu-phan-ve" data-open="cap-cuu-phan-ve"'),
   'Menu chính phải mở module Cấp cứu phản vệ bằng điều hướng nội bộ');
 assert(index.includes('class="feature-card emergency-feature" data-open="cap-cuu-phan-ve"'),
   'Trang chủ phải mở card Cấp cứu phản vệ bằng platform shell');
@@ -24,7 +24,7 @@ assert(anaphylaxisView.includes('class="back-home-btn" data-go="home"'),
   'View phản vệ phải có nút quay về dùng chung như các module khác');
 assert(shell.includes("'cap-cuu-phan-ve':"),
   'Platform shell phải đăng ký bundle Cấp cứu phản vệ');
-assert(shell.includes("frame: 'cap-cuu-phan-ve.html?v=20261118-tool-access'"),
+assert(shell.includes("frame: 'cap-cuu-phan-ve.html?v=20260829-no-clip-v2'"),
   'Module phản vệ phải được nạp lười trong view nội bộ');
 assert(index.includes('class="clinical-tool-frame anaphylaxis-frame"') && index.includes('scrolling="no"'),
   'Khung phản vệ phải tắt thanh cuộn riêng');
@@ -52,12 +52,14 @@ assert(moduleHtml.includes('data-vpmed-home'),
 assert(moduleHtml.includes("platform.openFeature('home',{source:'anaphylaxis-back'})"),
   'Nút Trang chủ phải chuyển view qua platform shell, không tải lại index.html');
 const orderedModules = [
+  'Tính liều kháng sinh cho bệnh nhân suy thận',
+  'Kiểm tra tương tác thuốc',
+  'Tính liều kháng sinh Nhi',
+  'Quản lý kháng sinh',
   'Cấp cứu phản vệ',
   'Phân tích y lệnh nội trú',
   'Rà soát đơn thuốc BHYT',
-  'Tính liều kháng sinh & CrCl/eGFR',
-  'Tính liều kháng sinh Nhi',
-  'Danh mục kháng sinh nội trú',
+  'Kháng sinh cần hội chẩn khi dùng',
   'Kháng sinh theo bệnh lý',
   'Pha &amp; Bảo quản Thuốc Tiêm',
   'Cảnh giác dược',
@@ -73,11 +75,6 @@ for (const title of orderedModules) {
   assert(position > previousPosition, `Thứ tự module chưa đúng tại: ${title}`);
   previousPosition = position;
 }
-assert(!index.includes('data-open="interactions"') && !index.includes('id="view-interactions"'),
-  'Trang chủ đã gỡ module tương tác thuốc riêng');
-const bulletinLibrary = fs.readFileSync(path.join(root, 'assets/pharmacy-library.js'), 'utf8');
-assert(bulletinLibrary.includes("'Tương tác thuốc'"),
-  'Bản tin Dược phải giữ chuyên mục Tương tác thuốc');
 assert(index.indexOf('assets/navy-theme.css') > index.indexOf('assets/platform-shell.css'),
   'Theme Navy phải được nạp cuối để đồng bộ các module hiện có');
 
@@ -125,7 +122,7 @@ assert(moduleHtml.includes('https://vbpl.vn/boyte/Pages/vbpq-van-ban-goc.aspx?It
 
 for (const cached of [
   "'./assets/navy-theme.css?v=20260828-original-colors-pulse-v2'",
-  "'./cap-cuu-phan-ve.html?v=20261118-tool-access'"
+  "'./cap-cuu-phan-ve.html?v=20260829-no-clip-v2'"
 ]) {
   assert(worker.includes(cached), `Service worker thiếu tài nguyên ${cached}`);
 }

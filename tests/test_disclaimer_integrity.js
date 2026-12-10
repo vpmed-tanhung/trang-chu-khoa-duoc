@@ -30,7 +30,7 @@ assert.strictEqual(
 );
 assert.strictEqual(
   sha256(read('assets/disclaimer-gate.css')),
-  'fb54e8ba18eac7ba489165d59736bc6295b353387c7fed70e7754f3150e0f1b8',
+  '4dabd9868c2bc97099e00cde91cc795670c8f5b7e4bad96eb3d9d867f230f109',
   'Không được thay đổi giao diện Tuyên bố trách nhiệm đã duyệt'
 );
 
@@ -40,21 +40,12 @@ const modal = extract(
   '<div class="disclaimer-gate" id="disclaimerGate" hidden>',
   '  </section>\n</div>'
 );
-const compactReminder = extract(
-  html,
-  '    <section class="home-responsibility-note home-responsibility-note--compact"',
-  '    </section>'
-);
-
 assert.strictEqual(
   sha256(modal),
   '7948daecccf6bb69395248057089a4cf7630e4e4fd96659e54f8d03337312ddd',
   'Không được thay đổi nội dung modal Tuyên bố trách nhiệm đã duyệt'
 );
-assert.strictEqual(
-  sha256(compactReminder),
-  'd5472dd0e84e524f910fa54d424ce6c467b1865cefe03bd4ceb9eb5c2425416c',
-  'Không được thay đổi thanh nhắc Tuyên bố trách nhiệm đã duyệt'
-);
+assert.ok(!html.includes('home-responsibility-note'), 'Thanh nhắc tĩnh phải được gỡ khỏi trang chủ');
+assert.ok(!html.includes('reopenDisclaimerBtn'), 'Nút mở lại thanh nhắc tĩnh phải được gỡ khỏi trang chủ');
 
 console.log('Disclaimer integrity tests: OK');

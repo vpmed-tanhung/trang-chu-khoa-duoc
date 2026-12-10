@@ -65,7 +65,7 @@
   }
 
   function render(){
-    if(isAdminPage() || !isHome() || window.VPMED_AUTH?.canEditContent !== true) { removeTile(); return; }
+    if(isAdminPage() || !isHome()) { removeTile(); return; }
     addStyles();
     if(document.getElementById(TILE_ID)) return;
     const tile = createTile();

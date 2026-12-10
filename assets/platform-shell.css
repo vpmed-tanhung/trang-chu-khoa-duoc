@@ -1,10 +1,10 @@
-.vpmed-feature-loading {
+#clinical-workspace .vpmed-feature-loading {
   position: relative;
   cursor: progress;
   opacity: .78;
 }
 
-.vpmed-feature-loading::after {
+#clinical-workspace .vpmed-feature-loading::after {
   content: "";
   position: absolute;
   right: 14px;
@@ -21,7 +21,7 @@
   to { transform: rotate(360deg); }
 }
 
-.vpmed-connectivity {
+#clinical-workspace .vpmed-connectivity {
   position: sticky;
   z-index: 1200;
   top: 0;
@@ -34,19 +34,19 @@
   text-align: center;
 }
 
-.vpmed-connectivity.is-offline {
+#clinical-workspace .vpmed-connectivity.is-offline {
   color: #6f3f00;
   background: #fff3d4;
   border-color: #e7c57a;
 }
 
-.vpmed-connectivity.is-cached-data {
+#clinical-workspace .vpmed-connectivity.is-cached-data {
   color: #7a1f1f;
   background: #fff0f0;
   border-color: #e2a4a4;
 }
 
-.vpmed-connectivity button {
+#clinical-workspace .vpmed-connectivity button {
   margin-left: 8px;
   border: 1px solid currentColor;
   border-radius: 999px;
@@ -58,7 +58,7 @@
   cursor: pointer;
 }
 
-.vpmed-shell-toasts {
+#clinical-workspace .vpmed-shell-toasts {
   position: fixed;
   z-index: 1500;
   right: 18px;
@@ -69,7 +69,7 @@
   pointer-events: none;
 }
 
-.vpmed-shell-toast {
+#clinical-workspace .vpmed-shell-toast {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -85,18 +85,18 @@
   pointer-events: auto;
 }
 
-.vpmed-shell-toast.warning {
+#clinical-workspace .vpmed-shell-toast.warning {
   border-color: #e7c57a;
   background: #fff9e9;
 }
 
-.vpmed-shell-toast.error {
+#clinical-workspace .vpmed-shell-toast.error {
   border-color: #e2a4a4;
   color: #7a1f1f;
   background: #fff5f5;
 }
 
-.vpmed-shell-toast button {
+#clinical-workspace .vpmed-shell-toast button {
   flex: 0 0 auto;
   border: 0;
   border-radius: 8px;
@@ -107,7 +107,7 @@
   cursor: pointer;
 }
 
-.vpmed-shell-banner {
+#clinical-workspace .vpmed-shell-banner {
   position: fixed;
   z-index: 1400;
   left: 50%;
@@ -126,30 +126,30 @@
   box-shadow: 0 18px 55px rgba(7, 50, 79, .24);
 }
 
-.vpmed-shell-banner[hidden] {
+#clinical-workspace .vpmed-shell-banner[hidden] {
   display: none !important;
 }
 
-.vpmed-shell-banner strong,
-.vpmed-shell-banner span {
+#clinical-workspace .vpmed-shell-banner strong,
+#clinical-workspace .vpmed-shell-banner span {
   display: block;
 }
 
-.vpmed-shell-banner span {
+#clinical-workspace .vpmed-shell-banner span {
   margin-top: 4px;
   color: #5e7180;
   font-size: 13px;
 }
 
-.vpmed-shell-banner-actions {
+#clinical-workspace .vpmed-shell-banner-actions {
   display: flex;
   flex: 0 0 auto;
   gap: 8px;
 }
 
-.vpmed-shell-banner button {
+#clinical-workspace .vpmed-shell-banner button {
   border: 1px solid #075f9f;
-  border-radius: 9px;
+  border-radius: 10px;
   padding: 9px 12px;
   color: #fff;
   background: #075f9f;
@@ -159,123 +159,35 @@
   cursor: pointer;
 }
 
-.vpmed-shell-banner button.secondary {
+#clinical-workspace .vpmed-shell-banner button.secondary {
   color: #075f9f;
   background: #fff;
 }
 
 @media (max-width: 680px) {
-  .vpmed-shell-banner {
+  #clinical-workspace .vpmed-shell-banner {
     align-items: stretch;
     flex-direction: column;
     bottom: 10px;
   }
 
-  .vpmed-shell-banner-actions,
-  .vpmed-shell-banner button {
+  #clinical-workspace .vpmed-shell-banner-actions,
+  #clinical-workspace .vpmed-shell-banner button {
     width: 100%;
   }
 
-  .vpmed-shell-banner-actions {
+  #clinical-workspace .vpmed-shell-banner-actions {
     flex-direction: column;
   }
 
-  .vpmed-shell-toasts {
+  #clinical-workspace .vpmed-shell-toasts {
     right: 12px;
     bottom: 12px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vpmed-feature-loading::after {
+  #clinical-workspace .vpmed-feature-loading::after {
     animation-duration: 1.8s;
   }
-}
-
-/* Thanh điều hướng dùng chung, được tải trước các mô-đun công cụ. */
-#vpmedHeader {
-  border-top:4px solid #087f81;
-  background:#fff;
-  backdrop-filter:none;
-}
-#vpmedHeader .topbar-inner {
-  max-width:1400px;
-  min-height:82px;
-  padding:10px 22px;
-  gap:12px;
-  flex-wrap:nowrap;
-}
-#vpmedHeader .brand {
-  flex:1 1 auto;
-  min-width:0;
-  gap:10px;
-  color:#123b52;
-}
-#vpmedHeader .brand-logo {width:76px;height:50px}
-#vpmedHeader .brand strong {font-size:20px;line-height:1.2}
-#vpmedHeader .brand span {font-size:11px;line-height:1.3;color:#506a78}
-#vpmedHeader .main-nav {
-  flex:0 0 auto;
-  flex-wrap:nowrap;
-  gap:3px;
-  padding:0;
-  border:0;
-  border-radius:0;
-  background:none;
-  box-shadow:none;
-}
-#vpmedHeader .main-nav :is(a,button) {
-  padding:8px 10px;
-  border-radius:8px;
-  color:#174c58;
-  font-weight:650;
-  text-decoration:none;
-}
-#vpmedHeader .main-nav :is(a,button):is(:hover,.active) {
-  background:#e9f6f4;
-  color:#086967;
-  box-shadow:none;
-}
-#vpmedHeader .home-user-account {margin-left:0}
-#vpmedHeader .home-guest-login {flex:0 0 auto;white-space:nowrap}
-@media (max-width:1200px) {
-  #vpmedHeader .menu-btn {
-    display:block;
-    flex:0 0 auto;
-    min-width:44px;
-    min-height:44px;
-  }
-  #vpmedHeader .main-nav {
-    position:absolute;
-    inset:100% 12px auto auto;
-    display:none;
-    flex-direction:column;
-    align-items:stretch;
-    justify-content:flex-start;
-    width:min(290px,calc(100% - 24px));
-    min-width:0;
-    max-height:calc(100dvh - 100px);
-    overflow:auto;
-    padding:8px;
-    border:1px solid var(--line);
-    border-radius:14px;
-    background:#fff;
-    box-shadow:var(--shadow);
-  }
-  #vpmedHeader .main-nav.open {display:flex}
-  #vpmedHeader .main-nav :is(a,button) {
-    width:100%;
-    min-height:44px;
-    justify-content:flex-start;
-    text-align:left;
-  }
-}
-@media (max-width:640px) {
-  #vpmedHeader .topbar-inner {min-height:68px;padding:8px 12px;gap:8px}
-  #vpmedHeader .brand {gap:7px}
-  #vpmedHeader .brand-logo {width:52px;height:40px}
-  #vpmedHeader .brand strong {font-size:16px}
-  #vpmedHeader .brand span {font-size:10px}
-  #vpmedHeader .home-guest-login {font-size:13px;padding-inline:10px}
-  #vpmedHeader .home-user-menu {right:0}
 }
